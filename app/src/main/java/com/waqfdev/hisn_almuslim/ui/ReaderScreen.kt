@@ -345,15 +345,15 @@ private fun ReaderPager(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = formatNumber(currentPage + 1, settings) +
-                                    " / " + formatNumber(pageCount, settings),
+                                text = "\u202A" + formatNumber(currentPage + 1, settings) +
+                                    " / " + formatNumber(pageCount, settings) + "\u202C",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             if (settings.showCounter && totalTaps > 0) {
                                 Text(
-                                    text = formatNumber(doneTaps, settings) +
-                                        " / " + formatNumber(totalTaps, settings),
+                                    text = "\u202A" + formatNumber(doneTaps, settings) +
+                                        " / " + formatNumber(totalTaps, settings) + "\u202C",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -569,8 +569,8 @@ private fun ReaderBottomBar(
                                 text = if (done) {
                                     stringResource(R.string.completed)
                                 } else {
-                                    formatNumber(shownNumber, settings) +
-                                        " / " + formatNumber(item.count, settings)
+                                    "\u202A" + formatNumber(shownNumber, settings) +
+                                        " / " + formatNumber(item.count, settings) + "\u202C"
                                 },
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
