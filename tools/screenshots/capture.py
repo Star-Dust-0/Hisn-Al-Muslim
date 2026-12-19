@@ -103,6 +103,12 @@ def capture_pass(mode):
     for label, name, frac in tabs:
         tap_text(label, fallback=(w * frac, h - 90), exact=True)
         shot(f"{name}-{mode}")
+        if name == "05-settings":
+            # Scroll settings to reveal the ornament picker section.
+            shell("input", "swipe", str(w // 2), str(int(h * 0.75)),
+                  str(w // 2), str(int(h * 0.30)), "400")
+            time.sleep(1)
+            shot(f"05b-settings-ornaments-{mode}")
 
 
 def main():
