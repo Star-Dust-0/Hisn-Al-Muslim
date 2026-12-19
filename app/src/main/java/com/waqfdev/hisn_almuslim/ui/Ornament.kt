@@ -46,13 +46,13 @@ fun CornerDecoration(style: Int, modifier: Modifier = Modifier) {
         drawIntoCanvas { canvas ->
             canvas.saveLayer(Rect(Offset.Zero, size), Paint())
             drawOrnamentPattern(style, lineColor, tile, stroke)
-            val radius = hypot(size.width, size.height) * 0.92f
+            val radius = hypot(size.width, size.height) * 0.58f
             drawRect(
                 brush = Brush.radialGradient(
                     colorStops = arrayOf(
                         0.0f to Color.Black,
-                        0.45f to Color.Black.copy(alpha = 0.62f),
-                        0.78f to Color.Black.copy(alpha = 0.18f),
+                        0.40f to Color.Black.copy(alpha = 0.55f),
+                        0.75f to Color.Black.copy(alpha = 0.16f),
                         1.0f to Color.Transparent
                     ),
                     center = Offset(0f, size.height),
