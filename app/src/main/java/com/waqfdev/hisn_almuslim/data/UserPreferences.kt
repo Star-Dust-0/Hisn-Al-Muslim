@@ -46,7 +46,7 @@ data class UserSettings(
     val hapticsCompletion: Boolean = true,
     val hapticsUi: Boolean = true,
     // Native blur (RenderEffect, API 31+).
-    val blurEnabled: Boolean = true,
+    val blurEnabled: Boolean = false,
     val blurRadiusDp: Float = 18f,
     val remindersEnabled: Boolean = false,
     val morningMinutes: Int = 6 * 60,   // 06:00
@@ -96,7 +96,7 @@ class UserPreferences(private val context: Context) {
             hapticsCounter = prefs[Keys.HAPTICS_COUNTER] ?: true,
             hapticsCompletion = prefs[Keys.HAPTICS_COMPLETION] ?: true,
             hapticsUi = prefs[Keys.HAPTICS_UI] ?: true,
-            blurEnabled = prefs[Keys.BLUR_ENABLED] ?: true,
+            blurEnabled = prefs[Keys.BLUR_ENABLED] ?: false,
             blurRadiusDp = (prefs[Keys.BLUR_RADIUS] ?: 18f).coerceIn(4f, 32f),
             remindersEnabled = prefs[Keys.REMINDERS] ?: false,
             morningMinutes = prefs[Keys.MORNING_MINUTES] ?: (6 * 60),

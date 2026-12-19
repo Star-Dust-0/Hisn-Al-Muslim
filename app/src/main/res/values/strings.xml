@@ -33,8 +33,8 @@
     <string name="settings_keep_screen_on">إبقاء الشاشة مضيئة أثناء القراءة</string>
     <string name="settings_accent_color">لون التمييز</string>
     <string name="settings_accent_color_desc">اختيار لون يوقف الألوان الديناميكية ويطبّق اللون المختار على التطبيق كله</string>
-    <string name="settings_blur">تمويه الخلفية (Blur)</string>
-    <string name="settings_blur_desc">تمويه نيتف لخلفية التطبيق والشريط السفلي</string>
+    <string name="settings_blur">تمويه الأشرطة (Blur)</string>
+    <string name="settings_blur_desc">شريط سفلي وعلوي زجاجي بتمويه نيتف خفيف</string>
     <string name="settings_blur_unsupported">يتطلب أندرويد 12 أو أحدث</string>
     <string name="settings_blur_intensity">قوة التمويه</string>
     <string name="settings_haptics">الاهتزاز واللمس</string>
