@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -36,12 +38,15 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -74,6 +79,7 @@ fun SettingsScreen(
     onHapticsUiChange: (Boolean) -> Unit,
     onBlurEnabledChange: (Boolean) -> Unit,
     onBlurRadiusChange: (Float) -> Unit,
+    onOrnamentStyleChange: (Int) -> Unit,
     onRemindersChange: (Boolean) -> Unit,
     onMorningMinutesChange: (Int) -> Unit,
     onEveningMinutesChange: (Int) -> Unit,
@@ -198,6 +204,13 @@ fun SettingsScreen(
                     steps = 13
                 )
             }
+        }
+
+        SettingsSection(title = stringResource(R.string.settings_ornament)) {
+            OrnamentPicker(
+                selected = settings.ornamentStyle,
+                onSelect = onOrnamentStyleChange
+            )
         }
 
         SettingsSection(title = stringResource(R.string.settings_haptics)) {
@@ -438,6 +451,74 @@ private fun AccentPalettePicker(
                     else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+    }
+}
+
+/**
+ * Ornament style picker like Mohamed's reference screenshot: a 3x3 grid
+ * of rounded-square pattern tiles (styles 1,2,بدون / 3,4,5 / 6,7,8),
+ * each with a live gray mini-preview; the selected tile gets a primary
+ * border. Forced LTR so the grid order matches the reference exactly.
+ */
+@Composable
+private fun OrnamentPicker(
+    selected: Int,
+    onSelect: (Int) -> Unit
+) {
+    val rows = listOf(
+        listOf(1, 2, 0),
+        listOf(3, 4, 5),
+        listOf(6, 7, 8)
+    )
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            rows.forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { style ->
+                        OrnamentTile(
+                            style = style,
+                            isSelected = style == selected,
+                            onClick = { onSelect(style) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrnamentTile(
+    style: Int,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(18.dp)
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .border(
+                width = if (isSelected) 3.dp else 1.dp,
+                color = if (isSelected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.outlineVariant,
+                shape = shape
+            )
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        if (style == 0) {
+            Text(
+                text = stringResource(R.string.ornament_none),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            OrnamentPreview(style = style, modifier = Modifier.fillMaxSize())
         }
     }
 }

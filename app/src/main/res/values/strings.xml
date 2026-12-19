@@ -38,6 +38,8 @@
     <string name="settings_blur_unsupported">يتطلب أندرويد 12 أو أحدث</string>
     <string name="settings_blur_intensity">قوة التمويه</string>
     <string name="settings_haptics">الاهتزاز واللمس</string>
+    <string name="settings_ornament">الزخرفة</string>
+    <string name="ornament_none">بدون</string>
     <string name="settings_haptics_master">تفعيل الاهتزاز</string>
     <string name="settings_haptics_counter">اهتزاز عند العدّ</string>
     <string name="settings_haptics_counter_desc">نبضة خفيفة مع كل ضغطة عدّاد في القراءة والسبحة</string>

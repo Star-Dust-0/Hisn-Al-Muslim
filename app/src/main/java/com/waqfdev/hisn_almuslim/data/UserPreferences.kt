@@ -48,6 +48,8 @@ data class UserSettings(
     // Native blur (RenderEffect, API 31+).
     val blurEnabled: Boolean = false,
     val blurRadiusDp: Float = 18f,
+    // Background ornament style: 0 = none, 1..8 = geometric patterns.
+    val ornamentStyle: Int = 1,
     val remindersEnabled: Boolean = false,
     val morningMinutes: Int = 6 * 60,   // 06:00
     val eveningMinutes: Int = 17 * 60   // 17:00
@@ -70,6 +72,7 @@ class UserPreferences(private val context: Context) {
         val HAPTICS_UI = booleanPreferencesKey("haptics_ui")
         val BLUR_ENABLED = booleanPreferencesKey("blur_enabled")
         val BLUR_RADIUS = floatPreferencesKey("blur_radius_dp")
+        val ORNAMENT_STYLE = intPreferencesKey("ornament_style")
         val REMINDERS = booleanPreferencesKey("reminders_enabled")
         val MORNING_MINUTES = intPreferencesKey("morning_minutes")
         val EVENING_MINUTES = intPreferencesKey("evening_minutes")
@@ -98,6 +101,7 @@ class UserPreferences(private val context: Context) {
             hapticsUi = prefs[Keys.HAPTICS_UI] ?: true,
             blurEnabled = prefs[Keys.BLUR_ENABLED] ?: false,
             blurRadiusDp = (prefs[Keys.BLUR_RADIUS] ?: 18f).coerceIn(4f, 32f),
+            ornamentStyle = (prefs[Keys.ORNAMENT_STYLE] ?: 1).coerceIn(0, 8),
             remindersEnabled = prefs[Keys.REMINDERS] ?: false,
             morningMinutes = prefs[Keys.MORNING_MINUTES] ?: (6 * 60),
             eveningMinutes = prefs[Keys.EVENING_MINUTES] ?: (17 * 60)
@@ -154,6 +158,9 @@ class UserPreferences(private val context: Context) {
 
     suspend fun setBlurRadius(dp: Float) =
         edit { it[Keys.BLUR_RADIUS] = dp.coerceIn(4f, 32f) }
+
+    suspend fun setOrnamentStyle(style: Int) =
+        edit { it[Keys.ORNAMENT_STYLE] = style.coerceIn(0, 8) }
 
     suspend fun setRemindersEnabled(enabled: Boolean) =
         edit { it[Keys.REMINDERS] = enabled }

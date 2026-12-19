@@ -113,7 +113,7 @@ fun HisnApp(openCategoryId: String? = null) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        CornerDecoration()
+        CornerDecoration(settings.ornamentStyle)
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             bottomBar = {
@@ -202,6 +202,10 @@ fun HisnApp(openCategoryId: String? = null) {
                 },
                 onBlurRadiusChange = {
                     scope.launch { preferences.setBlurRadius(it) }
+                },
+                onOrnamentStyleChange = {
+                    haptics.uiTap()
+                    scope.launch { preferences.setOrnamentStyle(it) }
                 },
                 onRemindersChange = {
                     scope.launch { preferences.setRemindersEnabled(it) }

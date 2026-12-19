@@ -112,7 +112,7 @@ fun ReaderScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        CornerDecoration()
+        CornerDecoration(settings.ornamentStyle)
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             topBar = {
