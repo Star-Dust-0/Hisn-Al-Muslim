@@ -62,7 +62,9 @@ jobs:
             --out "$APK" "$tmp/aligned.apk"
           "$bt/apksigner" verify --verbose --print-certs "$APK" | tee "$tmp/cert.txt"
           expected=0a8b609561f299eaba4518c57e558d506e3991bd0ac551cc167716241adad55f
-          actual=$(awk -F': ' '/Signer #1 certificate SHA-256 digest/ {print tolower($2)}' "$tmp/cert.txt")
+          grep -qx 'Number of signers: 1' "$tmp/cert.txt" || { echo "::error::Expected exactly one signer"; cat "$tmp/cert.txt"; exit 1; }
+          grep -q 'certificate DN: CN=Morphe' "$tmp/cert.txt" || { echo "::error::Signer is not CN=Morphe"; cat "$tmp/cert.txt"; exit 1; }
+          actual=$(grep -oE 'certificate SHA-256 digest: [0-9a-f]+' "$tmp/cert.txt" | head -1 | awk '{print $NF}')
           if [[ "$actual" != "$expected" ]]; then
             echo "::error::The APK is signed by $actual, not the Morphe certificate"
             exit 1
