@@ -25,7 +25,7 @@
     <string name="theme_system">حسب النظام</string>
     <string name="theme_light">فاتحة</string>
     <string name="theme_dark">داكنة</string>
-    <string name="settings_dynamic_color">ألوان ديناميكية (Material You)</string>
+    <string name="settings_dynamic_color">ألوان ديناميكية</string>
     <string name="settings_dynamic_color_desc">استخدام ألوان خلفية الجهاز</string>
     <string name="settings_reading">القراءة</string>
     <string name="settings_font">خط الأذكار</string>
@@ -33,7 +33,7 @@
     <string name="settings_keep_screen_on">إبقاء الشاشة مضيئة أثناء القراءة</string>
     <string name="settings_accent_color">لون التمييز</string>
     <string name="settings_accent_color_desc">اختيار لون يوقف الألوان الديناميكية ويطبّق اللون المختار على التطبيق كله</string>
-    <string name="settings_blur">تمويه الأشرطة (Blur)</string>
+    <string name="settings_blur">تمويه الأشرطة</string>
     <string name="settings_blur_desc">شريط سفلي وعلوي زجاجي بتمويه نيتف خفيف</string>
     <string name="settings_blur_unsupported">يتطلب أندرويد 12 أو أحدث</string>
     <string name="settings_blur_intensity">قوة التمويه</string>
@@ -57,7 +57,7 @@
     <string name="reminder_evening_title">أذكار المساء</string>
     <string name="reminder_evening_text">حان وقت أذكار المساء، تقبّل الله منك</string>
     <string name="about">عن التطبيق</string>
-    <string name="about_text">حصن المسلم — أذكار الكتاب والسنة من كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني رحمه الله.\n\nهذا التطبيق إعادة بناء حديثة (Kotlin + Jetpack Compose + Material 3) للتطبيق الأصلي من فريق waqfdev، بنفس نصوص الأذكار والخطوط والأصوات الأصلية.\n\nالإصدار 3.0.0</string>
+    <string name="about_text">حصن المسلم — أذكار الكتاب والسنة من كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني رحمه الله.\n\nهذا التطبيق إعادة بناء حديثة للتطبيق الأصلي، بنفس نصوص الأذكار والخطوط والأصوات الأصلية.\n\nالإصدار 3.0.0</string>
     <string name="tasbeeh_target">الهدف</string>
     <string name="tasbeeh_sound">الصوت</string>
     <string name="tasbeeh_reset">تصفير</string>

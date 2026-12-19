@@ -236,15 +236,6 @@ private fun CategoryCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (category.titleEn.isNotBlank()) {
-                    Text(
-                        text = category.titleEn,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
                 Text(
                     text = stringResource(R.string.items_count, category.items.size),
                     style = MaterialTheme.typography.bodyMedium,
