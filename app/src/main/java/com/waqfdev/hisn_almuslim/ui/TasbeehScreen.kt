@@ -101,7 +101,7 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
                                 phraseIndex = index
                                 count = 0
                             },
-                            label = { Text(phrase.text) }
+                            label = { Text(displayText(phrase.text, settings)) }
                         )
                     }
                 }
@@ -121,7 +121,7 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
                 FilterChip(
                     selected = target == value,
                     onClick = { haptics.uiTap(); target = value },
-                    label = { Text(value.toString()) }
+                    label = { Text(formatNumber(value, settings)) }
                 )
             }
             IconButton(onClick = { soundOn = !soundOn }) {
@@ -136,7 +136,7 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
         Spacer(Modifier.weight(1f))
 
         Text(
-            text = phrases[phraseIndex].text,
+            text = displayText(phrases[phraseIndex].text, settings),
             fontFamily = settings.font.toFontFamily(),
             fontSize = 40.sp,
             lineHeight = 64.sp,
@@ -144,12 +144,13 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurface
         )
         Text(
-            text = count.toString(),
+            text = formatNumber(count, settings),
             style = MaterialTheme.typography.displayLarge,
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = "${stringResource(R.string.tasbeeh_total)}: $total",
+            text = "${stringResource(R.string.tasbeeh_total)}: " +
+                formatNumber(total, settings),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -173,7 +174,7 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
             shape = MaterialTheme.shapes.extraLarge
         ) {
             Text(
-                text = phrases[phraseIndex].text,
+                text = displayText(phrases[phraseIndex].text, settings),
                 fontFamily = settings.font.toFontFamily(),
                 fontSize = 22.sp,
                 textAlign = TextAlign.Center

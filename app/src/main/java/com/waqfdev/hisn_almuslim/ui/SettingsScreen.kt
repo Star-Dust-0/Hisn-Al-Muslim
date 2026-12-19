@@ -53,6 +53,9 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.waqfdev.hisn_almuslim.R
 import com.waqfdev.hisn_almuslim.data.AccentPalette
+import com.waqfdev.hisn_almuslim.data.AzkarTextAlign
+import com.waqfdev.hisn_almuslim.data.CounterStyle
+import com.waqfdev.hisn_almuslim.data.StartingList
 import com.waqfdev.hisn_almuslim.data.AzkarFont
 import com.waqfdev.hisn_almuslim.data.ThemeMode
 import com.waqfdev.hisn_almuslim.data.UserSettings
@@ -83,6 +86,23 @@ fun SettingsScreen(
     onRemindersChange: (Boolean) -> Unit,
     onMorningMinutesChange: (Int) -> Unit,
     onEveningMinutesChange: (Int) -> Unit,
+    onShowFootnoteChange: (Boolean) -> Unit,
+    onShowHarakatChange: (Boolean) -> Unit,
+    onFootnoteSizeChange: (Float) -> Unit,
+    onLineSpacingChange: (Float) -> Unit,
+    onTextAlignChange: (AzkarTextAlign) -> Unit,
+    onShowCounterChange: (Boolean) -> Unit,
+    onCounterStyleChange: (CounterStyle) -> Unit,
+    onShowRemainingCountChange: (Boolean) -> Unit,
+    onTapEffectChange: (Boolean) -> Unit,
+    onAutoNextChange: (Boolean) -> Unit,
+    onShowNavigationButtonsChange: (Boolean) -> Unit,
+    onVolumeButtonsChange: (Boolean) -> Unit,
+    onUseArabicDigitsChange: (Boolean) -> Unit,
+    onShareIncludeFootnoteChange: (Boolean) -> Unit,
+    onStartingListChange: (StartingList) -> Unit,
+    onSleepingReminderChange: (Boolean) -> Unit,
+    onSleepingMinutesChange: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -106,6 +126,17 @@ fun SettingsScreen(
             )
         } else {
             ReminderScheduler.cancel(context)
+        }
+    }
+
+    fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                context, Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
     }
 
@@ -213,35 +244,6 @@ fun SettingsScreen(
             )
         }
 
-        SettingsSection(title = stringResource(R.string.settings_haptics)) {
-            SwitchRow(
-                title = stringResource(R.string.settings_haptics_master),
-                checked = settings.hapticsEnabled,
-                onCheckedChange = onHapticsEnabledChange
-            )
-            SwitchRow(
-                title = stringResource(R.string.settings_haptics_counter),
-                subtitle = stringResource(R.string.settings_haptics_counter_desc),
-                checked = settings.hapticsCounter,
-                enabled = settings.hapticsEnabled,
-                onCheckedChange = onHapticsCounterChange
-            )
-            SwitchRow(
-                title = stringResource(R.string.settings_haptics_completion),
-                subtitle = stringResource(R.string.settings_haptics_completion_desc),
-                checked = settings.hapticsCompletion,
-                enabled = settings.hapticsEnabled,
-                onCheckedChange = onHapticsCompletionChange
-            )
-            SwitchRow(
-                title = stringResource(R.string.settings_haptics_ui),
-                subtitle = stringResource(R.string.settings_haptics_ui_desc),
-                checked = settings.hapticsUi,
-                enabled = settings.hapticsEnabled,
-                onCheckedChange = onHapticsUiChange
-            )
-        }
-
         SettingsSection(title = stringResource(R.string.settings_reading)) {
             Text(
                 text = stringResource(R.string.settings_font),
@@ -275,16 +277,154 @@ fun SettingsScreen(
                 steps = 11
             )
             Text(
-                text = "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+                text = displayText("بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", settings),
                 fontFamily = settings.font.toFontFamily(),
                 fontSize = settings.textSizeSp.sp,
-                lineHeight = (settings.textSizeSp * 1.9f).sp
+                lineHeight = (settings.textSizeSp * settings.lineSpacing).sp
             )
+            Spacer(Modifier.height(8.dp))
+            SwitchRow(
+                title = stringResource(R.string.settings_show_harakat),
+                subtitle = stringResource(R.string.settings_show_harakat_desc),
+                checked = settings.showHarakat,
+                onCheckedChange = onShowHarakatChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_show_footnote),
+                checked = settings.showFootnote,
+                onCheckedChange = onShowFootnoteChange
+            )
+            if (settings.showFootnote) {
+                Text(
+                    text = "${stringResource(R.string.settings_footnote_size)}: " +
+                        formatNumber(settings.footnoteSizeSp.toInt(), settings),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Slider(
+                    value = settings.footnoteSizeSp,
+                    onValueChange = onFootnoteSizeChange,
+                    valueRange = 12f..24f,
+                    steps = 11
+                )
+            }
+            Text(
+                text = "${stringResource(R.string.settings_line_spacing)}: " +
+                    String.format(Locale.US, "%.1f", settings.lineSpacing),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Slider(
+                value = settings.lineSpacing,
+                onValueChange = onLineSpacingChange,
+                valueRange = 1.2f..2.2f,
+                steps = 9
+            )
+            Text(
+                text = stringResource(R.string.settings_text_align),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = settings.textAlign == AzkarTextAlign.START,
+                    onClick = { onTextAlignChange(AzkarTextAlign.START) },
+                    label = { Text(stringResource(R.string.align_start)) }
+                )
+                FilterChip(
+                    selected = settings.textAlign == AzkarTextAlign.CENTER,
+                    onClick = { onTextAlignChange(AzkarTextAlign.CENTER) },
+                    label = { Text(stringResource(R.string.align_center)) }
+                )
+                FilterChip(
+                    selected = settings.textAlign == AzkarTextAlign.JUSTIFY,
+                    onClick = { onTextAlignChange(AzkarTextAlign.JUSTIFY) },
+                    label = { Text(stringResource(R.string.align_justify)) }
+                )
+            }
             Spacer(Modifier.height(8.dp))
             SwitchRow(
                 title = stringResource(R.string.settings_keep_screen_on),
                 checked = settings.keepScreenOn,
                 onCheckedChange = onKeepScreenOnChange
+            )
+        }
+
+
+        SettingsSection(title = stringResource(R.string.settings_counter)) {
+            SwitchRow(
+                title = stringResource(R.string.settings_show_counter),
+                checked = settings.showCounter,
+                onCheckedChange = onShowCounterChange
+            )
+            if (settings.showCounter) {
+                Text(
+                    text = stringResource(R.string.settings_counter_style),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = settings.counterStyle == CounterStyle.CIRCULAR,
+                        onClick = { onCounterStyleChange(CounterStyle.CIRCULAR) },
+                        label = { Text(stringResource(R.string.counter_circular)) }
+                    )
+                    FilterChip(
+                        selected = settings.counterStyle == CounterStyle.LINEAR,
+                        onClick = { onCounterStyleChange(CounterStyle.LINEAR) },
+                        label = { Text(stringResource(R.string.counter_linear)) }
+                    )
+                    FilterChip(
+                        selected = settings.counterStyle == CounterStyle.NUMBER,
+                        onClick = { onCounterStyleChange(CounterStyle.NUMBER) },
+                        label = { Text(stringResource(R.string.counter_number)) }
+                    )
+                }
+                SwitchRow(
+                    title = stringResource(R.string.settings_show_remaining),
+                    subtitle = stringResource(R.string.settings_show_remaining_desc),
+                    checked = settings.showRemainingCount,
+                    onCheckedChange = onShowRemainingCountChange
+                )
+            }
+            SwitchRow(
+                title = stringResource(R.string.settings_tap_effect),
+                subtitle = stringResource(R.string.settings_tap_effect_desc),
+                checked = settings.tapEffect,
+                onCheckedChange = onTapEffectChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_auto_next),
+                subtitle = stringResource(R.string.settings_auto_next_desc),
+                checked = settings.autoNext,
+                onCheckedChange = onAutoNextChange
+            )
+        }
+
+        SettingsSection(title = stringResource(R.string.settings_haptics)) {
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_master),
+                checked = settings.hapticsEnabled,
+                onCheckedChange = onHapticsEnabledChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_counter),
+                subtitle = stringResource(R.string.settings_haptics_counter_desc),
+                checked = settings.hapticsCounter,
+                enabled = settings.hapticsEnabled,
+                onCheckedChange = onHapticsCounterChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_completion),
+                subtitle = stringResource(R.string.settings_haptics_completion_desc),
+                checked = settings.hapticsCompletion,
+                enabled = settings.hapticsEnabled,
+                onCheckedChange = onHapticsCompletionChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_ui),
+                subtitle = stringResource(R.string.settings_haptics_ui_desc),
+                checked = settings.hapticsUi,
+                enabled = settings.hapticsEnabled,
+                onCheckedChange = onHapticsUiChange
             )
         }
 
@@ -336,6 +476,91 @@ fun SettingsScreen(
                     }
                 }
             }
+            SwitchRow(
+                title = stringResource(R.string.settings_sleeping_reminder),
+                checked = settings.sleepingReminderEnabled,
+                onCheckedChange = { enabled ->
+                    if (enabled) requestNotificationPermissionIfNeeded()
+                    onSleepingReminderChange(enabled)
+                    if (enabled) {
+                        ReminderScheduler.scheduleSleeping(
+                            context, settings.sleepingMinutes
+                        )
+                    } else {
+                        ReminderScheduler.cancelSleeping(context)
+                    }
+                }
+            )
+            if (settings.sleepingReminderEnabled) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_sleeping_time),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = {
+                        pickTime(settings.sleepingMinutes) { minutes ->
+                            onSleepingMinutesChange(minutes)
+                            ReminderScheduler.scheduleSleeping(context, minutes)
+                        }
+                    }) {
+                        Text(formatMinutes(settings.sleepingMinutes))
+                    }
+                }
+            }
+        }
+
+        SettingsSection(title = stringResource(R.string.settings_other)) {
+            Text(
+                text = stringResource(R.string.settings_starting_list),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = settings.startingList == StartingList.AZKAR,
+                    onClick = { onStartingListChange(StartingList.AZKAR) },
+                    label = { Text(stringResource(R.string.tab_azkar)) }
+                )
+                FilterChip(
+                    selected = settings.startingList == StartingList.FAVORITES,
+                    onClick = { onStartingListChange(StartingList.FAVORITES) },
+                    label = { Text(stringResource(R.string.tab_favorites)) }
+                )
+                FilterChip(
+                    selected = settings.startingList == StartingList.TASBEEH,
+                    onClick = { onStartingListChange(StartingList.TASBEEH) },
+                    label = { Text(stringResource(R.string.tab_tasbeeh)) }
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            SwitchRow(
+                title = stringResource(R.string.settings_arabic_digits),
+                subtitle = stringResource(R.string.settings_arabic_digits_desc),
+                checked = settings.useArabicDigits,
+                onCheckedChange = onUseArabicDigitsChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_share_footnote),
+                subtitle = stringResource(R.string.settings_share_footnote_desc),
+                checked = settings.shareIncludeFootnote,
+                onCheckedChange = onShareIncludeFootnoteChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_nav_buttons),
+                subtitle = stringResource(R.string.settings_nav_buttons_desc),
+                checked = settings.showNavigationButtons,
+                onCheckedChange = onShowNavigationButtonsChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_volume_buttons),
+                subtitle = stringResource(R.string.settings_volume_buttons_desc),
+                checked = settings.volumeButtons,
+                onCheckedChange = onVolumeButtonsChange
+            )
         }
 
         SettingsSection(title = stringResource(R.string.about)) {

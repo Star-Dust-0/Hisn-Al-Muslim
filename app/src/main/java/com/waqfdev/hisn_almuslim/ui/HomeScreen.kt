@@ -122,7 +122,7 @@ fun HomeScreen(
                             onClick = { haptics.uiTap(); onOpenCategory(category) },
                             label = {
                                 Text(
-                                    text = category.title,
+                                    text = displayText(category.title, settings),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -153,6 +153,7 @@ fun HomeScreen(
         items(filtered, key = { it.id }) { category ->
             CategoryCard(
                 category = category,
+                settings = settings,
                 isBookmarked = category.id in bookmarks,
                 onClick = { haptics.uiTap(); onOpenCategory(category) },
                 onToggleBookmark = { onToggleBookmark(category.id) }
@@ -200,6 +201,7 @@ fun FavoritesScreen(
         items(favorites, key = { it.id }) { category ->
             CategoryCard(
                 category = category,
+                settings = settings,
                 isBookmarked = true,
                 onClick = { haptics.uiTap(); onOpenCategory(category) },
                 onToggleBookmark = { onToggleBookmark(category.id) }
@@ -211,6 +213,7 @@ fun FavoritesScreen(
 @Composable
 private fun CategoryCard(
     category: AzkarCategory,
+    settings: UserSettings,
     isBookmarked: Boolean,
     onClick: () -> Unit,
     onToggleBookmark: () -> Unit
@@ -230,14 +233,17 @@ private fun CategoryCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = category.title,
+                    text = displayText(category.title, settings),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = stringResource(R.string.items_count, category.items.size),
+                    text = stringResource(
+                        R.string.items_count,
+                        formatNumber(category.items.size, settings)
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.secondary
                 )

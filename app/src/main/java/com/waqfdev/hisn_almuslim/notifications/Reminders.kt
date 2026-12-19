@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 
 /**
- * Morning/evening azkar reminders at user-chosen fixed times.
+ * Morning/evening/sleeping azkar reminders at user-chosen fixed times.
  * Uses inexact alarms (setAndAllowWhileIdle) so no exact-alarm
  * permission is needed; each firing reschedules the next day.
  * No location permission: times are fixed, not sunrise/sunset based.
@@ -28,8 +28,10 @@ object ReminderScheduler {
     const val EXTRA_KIND = "kind"
     const val KIND_MORNING = "morning"
     const val KIND_EVENING = "evening"
+    const val KIND_SLEEPING = "sleeping"
     private const val REQUEST_MORNING = 1001
     private const val REQUEST_EVENING = 1002
+    private const val REQUEST_SLEEPING = 1003
     private const val CHANNEL_ID = "azkar_reminders"
 
     fun schedule(context: Context, morningMinutes: Int, eveningMinutes: Int) {
@@ -41,6 +43,16 @@ object ReminderScheduler {
         val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
         alarmManager.cancel(pendingIntent(context, KIND_MORNING, REQUEST_MORNING))
         alarmManager.cancel(pendingIntent(context, KIND_EVENING, REQUEST_EVENING))
+    }
+
+    /** Sleeping azkar (category "28") reminder, independent toggle/time. */
+    fun scheduleSleeping(context: Context, sleepingMinutes: Int) {
+        scheduleOne(context, KIND_SLEEPING, REQUEST_SLEEPING, sleepingMinutes)
+    }
+
+    fun cancelSleeping(context: Context) {
+        val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
+        alarmManager.cancel(pendingIntent(context, KIND_SLEEPING, REQUEST_SLEEPING))
     }
 
     private fun scheduleOne(context: Context, kind: String, requestCode: Int, minutes: Int) {
@@ -82,14 +94,18 @@ object ReminderScheduler {
         )
         manager.createNotificationChannel(channel)
 
-        val isMorning = kind == KIND_MORNING
+        val requestCode = when (kind) {
+            KIND_EVENING -> REQUEST_EVENING
+            KIND_SLEEPING -> REQUEST_SLEEPING
+            else -> REQUEST_MORNING
+        }
         val openIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             putExtra(EXTRA_KIND, kind)
         }
         val contentIntent = PendingIntent.getActivity(
             context,
-            if (isMorning) REQUEST_MORNING else REQUEST_EVENING,
+            requestCode,
             openIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -97,20 +113,26 @@ object ReminderScheduler {
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(
                 context.getString(
-                    if (isMorning) R.string.reminder_morning_title
-                    else R.string.reminder_evening_title
+                    when (kind) {
+                        KIND_EVENING -> R.string.reminder_evening_title
+                        KIND_SLEEPING -> R.string.reminder_sleeping_title
+                        else -> R.string.reminder_morning_title
+                    }
                 )
             )
             .setContentText(
                 context.getString(
-                    if (isMorning) R.string.reminder_morning_text
-                    else R.string.reminder_evening_text
+                    when (kind) {
+                        KIND_EVENING -> R.string.reminder_evening_text
+                        KIND_SLEEPING -> R.string.reminder_sleeping_text
+                        else -> R.string.reminder_morning_text
+                    }
                 )
             )
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
             .build()
-        manager.notify(if (isMorning) REQUEST_MORNING else REQUEST_EVENING, notification)
+        manager.notify(requestCode, notification)
     }
 
     /** Re-arm alarms from stored settings (after boot or after firing). */
@@ -119,6 +141,9 @@ object ReminderScheduler {
             val settings = UserPreferences(context).settings.first()
             if (settings.remindersEnabled) {
                 schedule(context, settings.morningMinutes, settings.eveningMinutes)
+            }
+            if (settings.sleepingReminderEnabled) {
+                scheduleSleeping(context, settings.sleepingMinutes)
             }
         }
     }

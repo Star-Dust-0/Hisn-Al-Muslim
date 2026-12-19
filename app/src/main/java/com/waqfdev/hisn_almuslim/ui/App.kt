@@ -32,7 +32,7 @@ import com.waqfdev.hisn_almuslim.R
 import com.waqfdev.hisn_almuslim.data.AzkarCategory
 import com.waqfdev.hisn_almuslim.data.AzkarParser
 import com.waqfdev.hisn_almuslim.data.UserPreferences
-import com.waqfdev.hisn_almuslim.data.UserSettings
+import com.waqfdev.hisn_almuslim.data.StartingList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -58,8 +58,8 @@ fun HisnApp(openCategoryId: String? = null) {
     val preferences = remember { UserPreferences(context.applicationContext) }
     val scope = rememberCoroutineScope()
 
-    val settings by preferences.settings
-        .collectAsStateWithLifecycle(initialValue = UserSettings())
+    val loadedSettings by preferences.settings
+        .collectAsStateWithLifecycle(initialValue = null)
     val bookmarks by preferences.bookmarks
         .collectAsStateWithLifecycle(initialValue = emptySet())
     val recents by preferences.recents
@@ -68,6 +68,7 @@ fun HisnApp(openCategoryId: String? = null) {
     var categories by remember { mutableStateOf<List<AzkarCategory>?>(null) }
     var selectedTab by remember { mutableStateOf(Tab.AZKAR) }
     var openCategory by remember { mutableStateOf<AzkarCategory?>(null) }
+    var startingListApplied by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val loaded = withContext(Dispatchers.IO) {
@@ -79,8 +80,9 @@ fun HisnApp(openCategoryId: String? = null) {
         }
     }
 
+    val settings = loadedSettings
     val loadedCategories = categories
-    if (loadedCategories == null) {
+    if (loadedCategories == null || settings == null) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
         }
@@ -88,6 +90,23 @@ fun HisnApp(openCategoryId: String? = null) {
     }
 
     val haptics = rememberAppHaptics(settings)
+
+    // Starting list: applied once, when real settings first load.
+    LaunchedEffect(settings.startingList) {
+        if (!startingListApplied) {
+            startingListApplied = true
+            selectedTab = when (settings.startingList) {
+                StartingList.AZKAR -> Tab.AZKAR
+                StartingList.FAVORITES -> Tab.FAVORITES
+                StartingList.TASBEEH -> Tab.TASBEEH
+            }
+        }
+    }
+
+    fun open(category: AzkarCategory) {
+        openCategory = category
+        scope.launch { preferences.markRecent(category.id) }
+    }
 
     val currentCategory = openCategory
     if (currentCategory != null) {
@@ -102,14 +121,15 @@ fun HisnApp(openCategoryId: String? = null) {
             onTextSizeChange = { size ->
                 scope.launch { preferences.setTextSize(size) }
             },
-            onBack = { openCategory = null }
+            onBack = { openCategory = null },
+            onNextCategory = loadedCategories
+                .getOrNull(loadedCategories.indexOf(currentCategory) + 1)
+                ?.let { next -> { open(next) } },
+            onPreviousCategory = loadedCategories
+                .getOrNull(loadedCategories.indexOf(currentCategory) - 1)
+                ?.let { previous -> { open(previous) } }
         )
         return
-    }
-
-    fun open(category: AzkarCategory) {
-        openCategory = category
-        scope.launch { preferences.markRecent(category.id) }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -215,6 +235,57 @@ fun HisnApp(openCategoryId: String? = null) {
                 },
                 onEveningMinutesChange = {
                     scope.launch { preferences.setEveningMinutes(it) }
+                },
+                onShowFootnoteChange = {
+                    scope.launch { preferences.setShowFootnote(it) }
+                },
+                onShowHarakatChange = {
+                    scope.launch { preferences.setShowHarakat(it) }
+                },
+                onFootnoteSizeChange = {
+                    scope.launch { preferences.setFootnoteSize(it) }
+                },
+                onLineSpacingChange = {
+                    scope.launch { preferences.setLineSpacing(it) }
+                },
+                onTextAlignChange = {
+                    scope.launch { preferences.setTextAlign(it) }
+                },
+                onShowCounterChange = {
+                    scope.launch { preferences.setShowCounter(it) }
+                },
+                onCounterStyleChange = {
+                    scope.launch { preferences.setCounterStyle(it) }
+                },
+                onShowRemainingCountChange = {
+                    scope.launch { preferences.setShowRemainingCount(it) }
+                },
+                onTapEffectChange = {
+                    scope.launch { preferences.setTapEffect(it) }
+                },
+                onAutoNextChange = {
+                    scope.launch { preferences.setAutoNext(it) }
+                },
+                onShowNavigationButtonsChange = {
+                    scope.launch { preferences.setShowNavigationButtons(it) }
+                },
+                onVolumeButtonsChange = {
+                    scope.launch { preferences.setVolumeButtons(it) }
+                },
+                onUseArabicDigitsChange = {
+                    scope.launch { preferences.setUseArabicDigits(it) }
+                },
+                onShareIncludeFootnoteChange = {
+                    scope.launch { preferences.setShareIncludeFootnote(it) }
+                },
+                onStartingListChange = {
+                    scope.launch { preferences.setStartingList(it) }
+                },
+                onSleepingReminderChange = {
+                    scope.launch { preferences.setSleepingReminderEnabled(it) }
+                },
+                onSleepingMinutesChange = {
+                    scope.launch { preferences.setSleepingMinutes(it) }
                 },
                 modifier = contentModifier
             )

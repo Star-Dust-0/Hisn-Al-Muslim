@@ -26,6 +26,12 @@ enum class AccentPalette(val displayName: String) {
     BROWN("بني")
 }
 
+enum class AzkarTextAlign { START, CENTER, JUSTIFY }
+
+enum class CounterStyle { CIRCULAR, LINEAR, NUMBER }
+
+enum class StartingList { AZKAR, FAVORITES, TASBEEH }
+
 enum class AzkarFont(val displayName: String) {
     AMIRI("الأميري"),
     SCHEHERAZADE("شهرزاد"),
@@ -52,7 +58,25 @@ data class UserSettings(
     val ornamentStyle: Int = 1,
     val remindersEnabled: Boolean = false,
     val morningMinutes: Int = 6 * 60,   // 06:00
-    val eveningMinutes: Int = 17 * 60   // 17:00
+    val eveningMinutes: Int = 17 * 60,  // 17:00
+    // Reading/text customization (original app's preference screens).
+    val showFootnote: Boolean = true,
+    val showHarakat: Boolean = true,
+    val footnoteSizeSp: Float = 15f,
+    val lineSpacing: Float = 1.9f,
+    val textAlign: AzkarTextAlign = AzkarTextAlign.START,
+    val showCounter: Boolean = true,
+    val counterStyle: CounterStyle = CounterStyle.CIRCULAR,
+    val showRemainingCount: Boolean = true,
+    val tapEffect: Boolean = true,
+    val autoNext: Boolean = true,
+    val showNavigationButtons: Boolean = false,
+    val volumeButtons: Boolean = false,
+    val useArabicDigits: Boolean = false,
+    val shareIncludeFootnote: Boolean = false,
+    val startingList: StartingList = StartingList.AZKAR,
+    val sleepingReminderEnabled: Boolean = false,
+    val sleepingMinutes: Int = 22 * 60  // 22:00
 )
 
 class UserPreferences(private val context: Context) {
@@ -76,6 +100,23 @@ class UserPreferences(private val context: Context) {
         val REMINDERS = booleanPreferencesKey("reminders_enabled")
         val MORNING_MINUTES = intPreferencesKey("morning_minutes")
         val EVENING_MINUTES = intPreferencesKey("evening_minutes")
+        val SHOW_FOOTNOTE = booleanPreferencesKey("show_footnote")
+        val SHOW_HARAKAT = booleanPreferencesKey("show_harakat")
+        val FOOTNOTE_SIZE = floatPreferencesKey("footnote_size_sp")
+        val LINE_SPACING = floatPreferencesKey("line_spacing")
+        val TEXT_ALIGN = stringPreferencesKey("text_align")
+        val SHOW_COUNTER = booleanPreferencesKey("show_counter")
+        val COUNTER_STYLE = stringPreferencesKey("counter_style")
+        val SHOW_REMAINING = booleanPreferencesKey("show_remaining_count")
+        val TAP_EFFECT = booleanPreferencesKey("tap_effect")
+        val AUTO_NEXT = booleanPreferencesKey("auto_next")
+        val SHOW_NAV_BUTTONS = booleanPreferencesKey("show_navigation_buttons")
+        val VOLUME_BUTTONS = booleanPreferencesKey("volume_buttons")
+        val ARABIC_DIGITS = booleanPreferencesKey("use_arabic_digits")
+        val SHARE_FOOTNOTE = booleanPreferencesKey("share_include_footnote")
+        val STARTING_LIST = stringPreferencesKey("starting_list")
+        val SLEEPING_REMINDER = booleanPreferencesKey("sleeping_reminder_enabled")
+        val SLEEPING_MINUTES = intPreferencesKey("sleeping_minutes")
         val BOOKMARKS = stringSetPreferencesKey("bookmarks")
         val RECENTS = stringPreferencesKey("recents")
     }
@@ -104,7 +145,30 @@ class UserPreferences(private val context: Context) {
             ornamentStyle = (prefs[Keys.ORNAMENT_STYLE] ?: 1).coerceIn(0, 8),
             remindersEnabled = prefs[Keys.REMINDERS] ?: false,
             morningMinutes = prefs[Keys.MORNING_MINUTES] ?: (6 * 60),
-            eveningMinutes = prefs[Keys.EVENING_MINUTES] ?: (17 * 60)
+            eveningMinutes = prefs[Keys.EVENING_MINUTES] ?: (17 * 60),
+            showFootnote = prefs[Keys.SHOW_FOOTNOTE] ?: true,
+            showHarakat = prefs[Keys.SHOW_HARAKAT] ?: true,
+            footnoteSizeSp = (prefs[Keys.FOOTNOTE_SIZE] ?: 15f).coerceIn(12f, 24f),
+            lineSpacing = (prefs[Keys.LINE_SPACING] ?: 1.9f).coerceIn(1.2f, 2.2f),
+            textAlign = prefs[Keys.TEXT_ALIGN]
+                ?.let { runCatching { AzkarTextAlign.valueOf(it) }.getOrNull() }
+                ?: AzkarTextAlign.START,
+            showCounter = prefs[Keys.SHOW_COUNTER] ?: true,
+            counterStyle = prefs[Keys.COUNTER_STYLE]
+                ?.let { runCatching { CounterStyle.valueOf(it) }.getOrNull() }
+                ?: CounterStyle.CIRCULAR,
+            showRemainingCount = prefs[Keys.SHOW_REMAINING] ?: true,
+            tapEffect = prefs[Keys.TAP_EFFECT] ?: true,
+            autoNext = prefs[Keys.AUTO_NEXT] ?: true,
+            showNavigationButtons = prefs[Keys.SHOW_NAV_BUTTONS] ?: false,
+            volumeButtons = prefs[Keys.VOLUME_BUTTONS] ?: false,
+            useArabicDigits = prefs[Keys.ARABIC_DIGITS] ?: false,
+            shareIncludeFootnote = prefs[Keys.SHARE_FOOTNOTE] ?: false,
+            startingList = prefs[Keys.STARTING_LIST]
+                ?.let { runCatching { StartingList.valueOf(it) }.getOrNull() }
+                ?: StartingList.AZKAR,
+            sleepingReminderEnabled = prefs[Keys.SLEEPING_REMINDER] ?: false,
+            sleepingMinutes = prefs[Keys.SLEEPING_MINUTES] ?: (22 * 60)
         )
     }
 
@@ -170,6 +234,57 @@ class UserPreferences(private val context: Context) {
 
     suspend fun setEveningMinutes(minutes: Int) =
         edit { it[Keys.EVENING_MINUTES] = minutes }
+
+    suspend fun setShowFootnote(enabled: Boolean) =
+        edit { it[Keys.SHOW_FOOTNOTE] = enabled }
+
+    suspend fun setShowHarakat(enabled: Boolean) =
+        edit { it[Keys.SHOW_HARAKAT] = enabled }
+
+    suspend fun setFootnoteSize(sp: Float) =
+        edit { it[Keys.FOOTNOTE_SIZE] = sp.coerceIn(12f, 24f) }
+
+    suspend fun setLineSpacing(multiplier: Float) =
+        edit { it[Keys.LINE_SPACING] = multiplier.coerceIn(1.2f, 2.2f) }
+
+    suspend fun setTextAlign(align: AzkarTextAlign) =
+        edit { it[Keys.TEXT_ALIGN] = align.name }
+
+    suspend fun setShowCounter(enabled: Boolean) =
+        edit { it[Keys.SHOW_COUNTER] = enabled }
+
+    suspend fun setCounterStyle(style: CounterStyle) =
+        edit { it[Keys.COUNTER_STYLE] = style.name }
+
+    suspend fun setShowRemainingCount(enabled: Boolean) =
+        edit { it[Keys.SHOW_REMAINING] = enabled }
+
+    suspend fun setTapEffect(enabled: Boolean) =
+        edit { it[Keys.TAP_EFFECT] = enabled }
+
+    suspend fun setAutoNext(enabled: Boolean) =
+        edit { it[Keys.AUTO_NEXT] = enabled }
+
+    suspend fun setShowNavigationButtons(enabled: Boolean) =
+        edit { it[Keys.SHOW_NAV_BUTTONS] = enabled }
+
+    suspend fun setVolumeButtons(enabled: Boolean) =
+        edit { it[Keys.VOLUME_BUTTONS] = enabled }
+
+    suspend fun setUseArabicDigits(enabled: Boolean) =
+        edit { it[Keys.ARABIC_DIGITS] = enabled }
+
+    suspend fun setShareIncludeFootnote(enabled: Boolean) =
+        edit { it[Keys.SHARE_FOOTNOTE] = enabled }
+
+    suspend fun setStartingList(list: StartingList) =
+        edit { it[Keys.STARTING_LIST] = list.name }
+
+    suspend fun setSleepingReminderEnabled(enabled: Boolean) =
+        edit { it[Keys.SLEEPING_REMINDER] = enabled }
+
+    suspend fun setSleepingMinutes(minutes: Int) =
+        edit { it[Keys.SLEEPING_MINUTES] = minutes }
 
     suspend fun toggleBookmark(categoryId: String) {
         context.dataStore.edit { prefs ->
