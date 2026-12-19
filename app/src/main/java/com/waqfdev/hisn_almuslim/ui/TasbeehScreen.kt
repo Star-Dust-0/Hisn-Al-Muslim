@@ -45,7 +45,7 @@ import com.waqfdev.hisn_almuslim.ui.theme.toFontFamily
 
 private data class TasbeehPhrase(val text: String, val soundRes: Int)
 
-/** Phrases with the original app's recorded sounds (res/raw/*.mp3). */
+/** Phrases with the original app's recorded sounds (mp3 files in res/raw). */
 private val phrases = listOf(
     TasbeehPhrase("سُبْحَانَ الله", R.raw.glory_be_to_allah),
     TasbeehPhrase("الْحَمْدُ لِلَّه", R.raw.praise_be_to_allah),
