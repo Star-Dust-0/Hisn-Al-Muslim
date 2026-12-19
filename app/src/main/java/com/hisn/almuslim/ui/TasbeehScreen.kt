@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 import android.media.MediaPlayer
 import androidx.compose.foundation.layout.Arrangement
@@ -39,9 +39,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.waqfdev.hisn_almuslim.R
-import com.waqfdev.hisn_almuslim.data.UserSettings
-import com.waqfdev.hisn_almuslim.ui.theme.toFontFamily
+import com.hisn.almuslim.R
+import com.hisn.almuslim.data.UserSettings
+import com.hisn.almuslim.ui.theme.toFontFamily
 
 private data class TasbeehPhrase(val text: String, val soundRes: Int)
 

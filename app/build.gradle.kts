@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.waqfdev.hisn_almuslim"
+    namespace = "com.hisn.almuslim"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.waqfdev.hisn_almuslim"
+        applicationId = "com.hisn.almuslim"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "3.0.0"
+        versionCode = 18
+        versionName = "3.0.1"
     }
 
     buildTypes {

@@ -4,11 +4,13 @@
 
 هذا المشروع **إعادة بناء حديثة كاملة** للتطبيق الأصلي من فريق **waqfdev** (آخر إصدار 2.7.1 سنة 2016)،
 مكتوب من الصفر بـ **Kotlin + Jetpack Compose + Material 3** مع ألوان ديناميكية (Material You)
-وسمة داكنة، وبنفس اسم الحزمة `com.waqfdev.hisn_almuslim` ليحل محل التطبيق القديم.
+وسمة داكنة، وباسم حزمة خاص به `com.hisn.almuslim` — نسخة مستقلة تُثبَّت جنب التطبيق القديم،
+لا تحديثًا له، وموقَّعة بمفتاح Morphe.
 
 A complete modern rebuild of the original waqfdev Hisn Al-Muslim app (v2.7.1, 2016),
 rewritten in Kotlin + Jetpack Compose + Material 3, keeping the original azkar texts,
-fonts, sounds, icon, and package name.
+fonts, sounds and icon. Its package is `com.hisn.almuslim`, so it installs as its own app
+next to the original rather than updating it, and it is signed with the Morphe key.
 
 ## المميزات — Features
 

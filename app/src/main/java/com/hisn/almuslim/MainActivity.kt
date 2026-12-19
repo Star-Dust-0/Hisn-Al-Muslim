@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim
+package com.hisn.almuslim
 
 import android.os.Bundle
 import android.view.KeyEvent
@@ -18,13 +18,13 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.waqfdev.hisn_almuslim.data.UserPreferences
-import com.waqfdev.hisn_almuslim.data.ThemeMode
-import com.waqfdev.hisn_almuslim.data.UserSettings
-import com.waqfdev.hisn_almuslim.notifications.ReminderScheduler
-import com.waqfdev.hisn_almuslim.ui.HisnApp
-import com.waqfdev.hisn_almuslim.ui.ReaderVolumeKeys
-import com.waqfdev.hisn_almuslim.ui.theme.HisnAlMuslimTheme
+import com.hisn.almuslim.data.UserPreferences
+import com.hisn.almuslim.data.ThemeMode
+import com.hisn.almuslim.data.UserSettings
+import com.hisn.almuslim.notifications.ReminderScheduler
+import com.hisn.almuslim.ui.HisnApp
+import com.hisn.almuslim.ui.ReaderVolumeKeys
+import com.hisn.almuslim.ui.theme.HisnAlMuslimTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

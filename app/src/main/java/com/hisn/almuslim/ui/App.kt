@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,11 +32,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.waqfdev.hisn_almuslim.R
-import com.waqfdev.hisn_almuslim.data.AzkarCategory
-import com.waqfdev.hisn_almuslim.data.AzkarParser
-import com.waqfdev.hisn_almuslim.data.UserPreferences
-import com.waqfdev.hisn_almuslim.data.StartingList
+import com.hisn.almuslim.R
+import com.hisn.almuslim.data.AzkarCategory
+import com.hisn.almuslim.data.AzkarParser
+import com.hisn.almuslim.data.UserPreferences
+import com.hisn.almuslim.data.StartingList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.data
+package com.hisn.almuslim.data
 
 /** One azkar category, e.g. أذكار الصباح. [id] is a String because the
  *  original data uses ids like "27.1" and "27.2" for morning/evening. */

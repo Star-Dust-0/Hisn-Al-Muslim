@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.notifications
+package com.hisn.almuslim.notifications
 
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -8,9 +8,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-import com.waqfdev.hisn_almuslim.MainActivity
-import com.waqfdev.hisn_almuslim.R
-import com.waqfdev.hisn_almuslim.data.UserPreferences
+import com.hisn.almuslim.MainActivity
+import com.hisn.almuslim.R
+import com.hisn.almuslim.data.UserPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

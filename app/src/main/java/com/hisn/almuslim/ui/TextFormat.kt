@@ -1,6 +1,6 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
-import com.waqfdev.hisn_almuslim.data.UserSettings
+import com.hisn.almuslim.data.UserSettings
 
 /**
  * Removes Arabic diacritics (harakat/tashkeel: U+064B-U+0652 and

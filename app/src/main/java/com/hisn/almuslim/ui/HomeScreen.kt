@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,9 +38,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.waqfdev.hisn_almuslim.R
-import com.waqfdev.hisn_almuslim.data.AzkarCategory
-import com.waqfdev.hisn_almuslim.data.UserSettings
+import com.hisn.almuslim.R
+import com.hisn.almuslim.data.AzkarCategory
+import com.hisn.almuslim.data.UserSettings
 
 /** Removes Arabic diacritics (tashkeel) so search matches titles
  *  whether or not the user types the vowel marks. */

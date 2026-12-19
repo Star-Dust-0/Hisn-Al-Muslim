@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize

@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 import android.content.Context
 import android.os.Build
@@ -11,7 +11,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import com.waqfdev.hisn_almuslim.data.UserSettings
+import com.hisn.almuslim.data.UserSettings
 
 /**
  * Central haptics, gated by the user's switches:

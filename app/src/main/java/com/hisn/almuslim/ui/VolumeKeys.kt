@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 /**
  * Bridge for the "volume buttons turn pages" setting: the reader

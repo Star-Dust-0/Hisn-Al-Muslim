@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui
+package com.hisn.almuslim.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -72,13 +72,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.waqfdev.hisn_almuslim.R
-import com.waqfdev.hisn_almuslim.data.AzkarCategory
-import com.waqfdev.hisn_almuslim.data.AzkarItem
-import com.waqfdev.hisn_almuslim.data.AzkarTextAlign
-import com.waqfdev.hisn_almuslim.data.CounterStyle
-import com.waqfdev.hisn_almuslim.data.UserSettings
-import com.waqfdev.hisn_almuslim.ui.theme.toFontFamily
+import com.hisn.almuslim.R
+import com.hisn.almuslim.data.AzkarCategory
+import com.hisn.almuslim.data.AzkarItem
+import com.hisn.almuslim.data.AzkarTextAlign
+import com.hisn.almuslim.data.CounterStyle
+import com.hisn.almuslim.data.UserSettings
+import com.hisn.almuslim.ui.theme.toFontFamily
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

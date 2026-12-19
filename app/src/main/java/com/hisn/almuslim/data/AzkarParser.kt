@@ -1,8 +1,8 @@
-package com.waqfdev.hisn_almuslim.data
+package com.hisn.almuslim.data
 
 import android.content.Context
 import android.util.Xml
-import com.waqfdev.hisn_almuslim.R
+import com.hisn.almuslim.R
 import org.xmlpull.v1.XmlPullParser
 
 /**

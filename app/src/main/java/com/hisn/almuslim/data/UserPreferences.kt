@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.data
+package com.hisn.almuslim.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey

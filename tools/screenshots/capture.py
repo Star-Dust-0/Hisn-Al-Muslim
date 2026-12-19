@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-PKG = "com.waqfdev.hisn_almuslim"
+PKG = "com.hisn.almuslim"
 APK = os.environ.get("APK_PATH", "app-debug.apk")
 OUT = "evidence"
 os.makedirs(OUT, exist_ok=True)

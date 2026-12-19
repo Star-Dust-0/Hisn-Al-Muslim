@@ -1,4 +1,4 @@
-package com.waqfdev.hisn_almuslim.ui.theme
+package com.hisn.almuslim.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -21,10 +21,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.waqfdev.hisn_almuslim.R
-import com.waqfdev.hisn_almuslim.data.AccentPalette
-import com.waqfdev.hisn_almuslim.data.AzkarFont
-import com.waqfdev.hisn_almuslim.data.ThemeMode
+import com.hisn.almuslim.R
+import com.hisn.almuslim.data.AccentPalette
+import com.hisn.almuslim.data.AzkarFont
+import com.hisn.almuslim.data.ThemeMode
 
 // Original app's fonts, carried over from the 2016 APK.
 val AmiriFont = FontFamily(Font(R.font.amiri_regular))
