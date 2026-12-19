@@ -113,7 +113,7 @@ fun HisnApp(openCategoryId: String? = null) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        BlurredBackdrop(settings)
+        CornerDecoration()
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             bottomBar = {

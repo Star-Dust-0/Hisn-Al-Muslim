@@ -112,7 +112,7 @@ fun ReaderScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        BlurredBackdrop(settings)
+        CornerDecoration()
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             topBar = {
