@@ -92,6 +92,26 @@ def capture_pass(mode):
     shell("input", "keyevent", "4")  # BACK
     time.sleep(1.2)
 
+    # Scroll the list to evening azkar (category 28) and open it.
+    for _ in range(14):
+        if find_text(dump_ui(), "الْمَسَاءِ"):
+            break
+        shell("input", "swipe", str(w // 2), str(int(h * 0.80)),
+              str(w // 2), str(int(h * 0.35)), "350")
+        time.sleep(0.7)
+    tap_text("الْمَسَاءِ", fallback=(w // 2, int(h * 0.5)))
+    time.sleep(1)
+    shot(f"02b-evening-{mode}")
+    shell("input", "keyevent", "4")  # BACK
+    time.sleep(1.2)
+    # Back to top of the list for the tab captures.
+    for _ in range(14):
+        if find_text(dump_ui(), "فضل الذكر"):
+            break
+        shell("input", "swipe", str(w // 2), str(int(h * 0.35)),
+              str(w // 2), str(int(h * 0.85)), "350")
+        time.sleep(0.5)
+
     # Bottom navigation (RTL: first tab is on the right). Tap by label,
     # with proportional fallbacks along the bottom bar.
     tabs = [
