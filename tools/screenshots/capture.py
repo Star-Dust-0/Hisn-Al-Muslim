@@ -74,7 +74,7 @@ def launch():
     shell("am", "force-stop", PKG)
     shell("monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     # Wait past the splash screen until the azkar list is actually shown.
-    for _ in range(30):
+    for _ in range(60):
         time.sleep(1)
         if find_text(dump_ui(), "ابحث في الأذكار"):
             break

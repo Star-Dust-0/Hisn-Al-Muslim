@@ -49,20 +49,24 @@ fun BlurredBackdrop(settings: UserSettings, modifier: Modifier = Modifier) {
     if (!settings.blurEnabled || !nativeBlurSupported) return
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
-    Box(modifier = modifier.fillMaxSize()) {
+    // Blur the whole full-screen layer (not each circle) so the blur is
+    // not clipped to a circle's bounds, which left hard rectangular edges.
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .nativeBlur(enabled = true, radiusDp = settings.blurRadiusDp)
+    ) {
         Box(
             modifier = Modifier
                 .offset(x = (-90).dp, y = (-70).dp)
                 .size(300.dp)
-                .nativeBlur(enabled = true, radiusDp = settings.blurRadiusDp)
-                .background(primary.copy(alpha = 0.30f), CircleShape)
+                .background(primary.copy(alpha = 0.22f), CircleShape)
         )
         Box(
             modifier = Modifier
                 .offset(x = 220.dp, y = 520.dp)
                 .size(340.dp)
-                .nativeBlur(enabled = true, radiusDp = settings.blurRadiusDp)
-                .background(secondary.copy(alpha = 0.26f), CircleShape)
+                .background(secondary.copy(alpha = 0.18f), CircleShape)
         )
     }
 }
