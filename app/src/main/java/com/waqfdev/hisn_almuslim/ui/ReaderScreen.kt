@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -633,8 +634,9 @@ private fun ReaderBottomBar(
                 onClick = onCountTap,
                 enabled = !done,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(64.dp),
+                    .align(Alignment.CenterHorizontally)
+                    .widthIn(min = 240.dp, max = 320.dp)
+                    .height(60.dp),
                 shape = MaterialTheme.shapes.extraLarge,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
