@@ -35,17 +35,17 @@ def dump_ui():
     return shell("cat", "/sdcard/ui.xml")
 
 
-def find_text(xml, text):
+def find_text(xml, text, exact=False):
     """Center of the first node whose text/content-desc contains `text`."""
     for m in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
-        if text in m.group(1):
+        if (m.group(1) == text) if exact else (text in m.group(1)):
             x1, y1, x2, y2 = map(int, m.groups()[1:])
             return (x1 + x2) // 2, (y1 + y2) // 2
     return None
 
 
-def tap_text(text, fallback=None):
-    pos = find_text(dump_ui(), text)
+def tap_text(text, fallback=None, exact=False):
+    pos = find_text(dump_ui(), text, exact=exact)
     if pos:
         tap(*pos)
         return True
@@ -73,7 +73,11 @@ def screen_size():
 def launch():
     shell("am", "force-stop", PKG)
     shell("monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
-    time.sleep(4)
+    # Wait past the splash screen until the azkar list is actually shown.
+    for _ in range(30):
+        time.sleep(1)
+        if find_text(dump_ui(), "ابحث في الأذكار"):
+            break
 
 
 def capture_pass(mode):
@@ -97,7 +101,7 @@ def capture_pass(mode):
         ("الأذكار", "06-azkar-list-again", 0.875),
     ]
     for label, name, frac in tabs:
-        tap_text(label, fallback=(w * frac, h - 90))
+        tap_text(label, fallback=(w * frac, h - 90), exact=True)
         shot(f"{name}-{mode}")
 
 
@@ -107,7 +111,8 @@ def main():
     time.sleep(1)
     capture_pass("light")
     shell("cmd", "uimode", "night", "yes")
-    time.sleep(1)
+    shell("settings", "put", "secure", "ui_night_mode", "2")
+    time.sleep(2)
     capture_pass("dark")
     shell("cmd", "uimode", "night", "no")
 
