@@ -8,6 +8,10 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,11 +41,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class Tab(val labelRes: Int, val icon: ImageVector) {
-    AZKAR(R.string.tab_azkar, Icons.Filled.MenuBook),
-    FAVORITES(R.string.tab_favorites, Icons.Filled.Bookmark),
-    TASBEEH(R.string.tab_tasbeeh, Icons.Filled.TouchApp),
-    SETTINGS(R.string.tab_settings, Icons.Filled.Settings)
+// Material 3 navigation bar: filled icon + secondaryContainer indicator
+// pill when selected, outlined icon when not.
+private enum class Tab(
+    val labelRes: Int,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector
+) {
+    AZKAR(R.string.tab_azkar, Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
+    FAVORITES(R.string.tab_favorites, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder),
+    TASBEEH(R.string.tab_tasbeeh, Icons.Filled.TouchApp, Icons.Outlined.TouchApp),
+    SETTINGS(R.string.tab_settings, Icons.Filled.Settings, Icons.Outlined.Settings)
 }
 
 /**
@@ -84,7 +94,7 @@ fun HisnApp(openCategoryId: String? = null) {
     val loadedCategories = categories
     if (loadedCategories == null || settings == null) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+            CircularProgressIndicator(trackColor = MaterialTheme.colorScheme.surfaceContainerHighest)
         }
         return
     }
@@ -138,7 +148,8 @@ fun HisnApp(openCategoryId: String? = null) {
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             bottomBar = {
                 NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(
+                    // M3 navigation bar container is surfaceContainer.
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(
                         alpha = if (settings.blurEnabled && nativeBlurSupported) 0.72f else 1f
                     )
                 ) {
@@ -151,7 +162,11 @@ fun HisnApp(openCategoryId: String? = null) {
                             },
                         icon = {
                             Icon(
-                                tab.icon,
+                                imageVector = if (selectedTab == tab) {
+                                    tab.selectedIcon
+                                } else {
+                                    tab.unselectedIcon
+                                },
                                 contentDescription = stringResource(tab.labelRes)
                             )
                         },

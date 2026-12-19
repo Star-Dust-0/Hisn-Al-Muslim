@@ -5,7 +5,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -49,6 +49,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -60,6 +63,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -86,10 +90,9 @@ private fun shareText(context: Context, text: String) {
     context.startActivity(Intent.createChooser(intent, null))
 }
 
-private fun copyText(context: Context, text: String, toast: String) {
+private fun copyText(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     clipboard.setPrimaryClip(ClipData.newPlainText("hisn_almuslim", text))
-    Toast.makeText(context, toast, Toast.LENGTH_SHORT).show()
 }
 
 private fun shareItemText(item: AzkarItem, settings: UserSettings): String =
@@ -154,6 +157,7 @@ private fun ReaderPager(
     val haptics = rememberAppHaptics(settings)
     val view = LocalView.current
     val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
     // Remaining taps per item index; absent = not started yet.
     val remaining = remember { mutableStateMapOf<Int, Int>() }
     val pageCount = category.items.size
@@ -249,6 +253,7 @@ private fun ReaderPager(
         CornerDecoration(settings.ornamentStyle)
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 Column {
                     TopAppBar(
@@ -274,14 +279,14 @@ private fun ReaderPager(
                                     (settings.textSizeSp - 2f).coerceAtLeast(16f)
                                 )
                             }) {
-                                Icon(Icons.Filled.TextDecrease, contentDescription = null)
+                                Icon(Icons.Filled.TextDecrease, contentDescription = stringResource(R.string.settings_text_size))
                             }
                             IconButton(onClick = {
                                 onTextSizeChange(
                                     (settings.textSizeSp + 2f).coerceAtMost(40f)
                                 )
                             }) {
-                                Icon(Icons.Filled.TextIncrease, contentDescription = null)
+                                Icon(Icons.Filled.TextIncrease, contentDescription = stringResource(R.string.settings_text_size))
                             }
                             IconButton(onClick = onToggleBookmark) {
                                 Icon(
@@ -329,7 +334,8 @@ private fun ReaderPager(
                             progress = { overallProgress },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(4.dp)
+                                .height(4.dp),
+                            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
                         )
                         Row(
                             modifier = Modifier
@@ -367,11 +373,12 @@ private fun ReaderPager(
                         onCountTap = { countTap(currentPage) },
                         onReset = { remaining[currentPage] = currentItem.count },
                         onCopy = {
-                            copyText(
-                                context,
-                                shareItemText(currentItem, settings),
-                                context.getString(R.string.copied)
-                            )
+                            copyText(context, shareItemText(currentItem, settings))
+                            scope.launch {
+                                snackbarHostState.showSnackbar(
+                                    context.getString(R.string.copied)
+                                )
+                            }
                         },
                         onShare = {
                             shareText(context, shareItemText(currentItem, settings))
@@ -394,6 +401,7 @@ private fun ReaderPager(
                     item = item,
                     done = settings.showCounter && remainingOf(page) == 0,
                     settings = settings,
+                    pageOffset = pagerState.getOffsetDistanceInPages(page),
                     onTap = { countTap(page) }
                 )
             }
@@ -407,12 +415,21 @@ private fun AzkarPage(
     item: AzkarItem,
     done: Boolean,
     settings: UserSettings,
+    pageOffset: Float,
     onTap: () -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp, vertical = 8.dp)
+            // Subtle M3 page transition: off-center pages scale/fade a touch.
+            .graphicsLayer {
+                val fraction = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
+                val scale = 1f - fraction * 0.04f
+                scaleX = scale
+                scaleY = scale
+                alpha = 1f - fraction * 0.25f
+            }
             .then(
                 if (settings.tapEffect) {
                     Modifier.clickable(onClick = onTap)
@@ -429,7 +446,7 @@ private fun AzkarPage(
             containerColor = if (done) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
-                MaterialTheme.colorScheme.surfaceVariant
+                MaterialTheme.colorScheme.surfaceContainerLow
             }
         ),
         shape = MaterialTheme.shapes.extraLarge
@@ -457,7 +474,7 @@ private fun AzkarPage(
             if (settings.showFootnote && item.footnote.isNotBlank()) {
                 Spacer(Modifier.height(20.dp))
                 HorizontalDivider(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+                    color = MaterialTheme.colorScheme.outlineVariant
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
@@ -497,11 +514,17 @@ private fun ReaderBottomBar(
     val progress = if (item.count == 0) 1f
     else 1f - (remaining.toFloat() / item.count)
 
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow.copy(
+            alpha = if (settings.blurEnabled && nativeBlurSupported) 0.85f else 1f
+        )
+    ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -516,7 +539,7 @@ private fun ReaderBottomBar(
                                 modifier = Modifier.size(52.dp),
                                 strokeWidth = 5.dp,
                                 color = MaterialTheme.colorScheme.primary,
-                                trackColor = MaterialTheme.colorScheme.surfaceVariant
+                                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
                             )
                             if (done) {
                                 Icon(
@@ -538,7 +561,8 @@ private fun ReaderBottomBar(
                         Column(modifier = Modifier.weight(1f)) {
                             LinearProgressIndicator(
                                 progress = { progress },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
@@ -663,5 +687,6 @@ private fun ReaderBottomBar(
                 )
             }
         }
+    }
     }
 }

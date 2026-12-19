@@ -19,31 +19,47 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -160,32 +176,24 @@ fun SettingsScreen(
         Text(
             text = stringResource(R.string.tab_settings),
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.onSurface
         )
 
-        SettingsSection(title = stringResource(R.string.settings_appearance)) {
+        SettingsSection(title = stringResource(R.string.settings_appearance), icon = Icons.Filled.Palette) {
             Text(
                 text = stringResource(R.string.settings_theme),
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = settings.themeMode == ThemeMode.SYSTEM,
-                    onClick = { onThemeModeChange(ThemeMode.SYSTEM) },
-                    label = { Text(stringResource(R.string.theme_system)) }
-                )
-                FilterChip(
-                    selected = settings.themeMode == ThemeMode.LIGHT,
-                    onClick = { onThemeModeChange(ThemeMode.LIGHT) },
-                    label = { Text(stringResource(R.string.theme_light)) }
-                )
-                FilterChip(
-                    selected = settings.themeMode == ThemeMode.DARK,
-                    onClick = { onThemeModeChange(ThemeMode.DARK) },
-                    label = { Text(stringResource(R.string.theme_dark)) }
-                )
-            }
+            SegmentedChoice(
+                options = listOf(
+                    ThemeMode.SYSTEM to stringResource(R.string.theme_system),
+                    ThemeMode.LIGHT to stringResource(R.string.theme_light),
+                    ThemeMode.DARK to stringResource(R.string.theme_dark)
+                ),
+                selected = settings.themeMode,
+                onSelect = onThemeModeChange
+            )
             Spacer(Modifier.height(8.dp))
             SwitchRow(
                 title = stringResource(R.string.settings_dynamic_color),
@@ -223,10 +231,9 @@ fun SettingsScreen(
                 onCheckedChange = onBlurEnabledChange
             )
             if (settings.blurEnabled && nativeBlurSupported) {
-                Text(
-                    text = "${stringResource(R.string.settings_blur_intensity)}: " +
-                        settings.blurRadiusDp.toInt().toString(),
-                    style = MaterialTheme.typography.titleMedium
+                SliderLabel(
+                    stringResource(R.string.settings_blur_intensity),
+                    formatNumber(settings.blurRadiusDp.toInt(), settings)
                 )
                 Slider(
                     value = settings.blurRadiusDp,
@@ -237,20 +244,23 @@ fun SettingsScreen(
             }
         }
 
-        SettingsSection(title = stringResource(R.string.settings_ornament)) {
+        SettingsSection(title = stringResource(R.string.settings_ornament), icon = Icons.Outlined.AutoAwesome) {
             OrnamentPicker(
                 selected = settings.ornamentStyle,
                 onSelect = onOrnamentStyleChange
             )
         }
 
-        SettingsSection(title = stringResource(R.string.settings_reading)) {
+        SettingsSection(title = stringResource(R.string.settings_reading), icon = Icons.Filled.MenuBook) {
             Text(
                 text = stringResource(R.string.settings_font),
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 AzkarFont.entries.forEach { font ->
                     FilterChip(
                         selected = settings.font == font,
@@ -265,10 +275,9 @@ fun SettingsScreen(
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Text(
-                text = "${stringResource(R.string.settings_text_size)}: " +
-                    settings.textSizeSp.toInt().toString(),
-                style = MaterialTheme.typography.titleMedium
+            SliderLabel(
+                stringResource(R.string.settings_text_size),
+                formatNumber(settings.textSizeSp.toInt(), settings)
             )
             Slider(
                 value = settings.textSizeSp,
@@ -295,10 +304,9 @@ fun SettingsScreen(
                 onCheckedChange = onShowFootnoteChange
             )
             if (settings.showFootnote) {
-                Text(
-                    text = "${stringResource(R.string.settings_footnote_size)}: " +
-                        formatNumber(settings.footnoteSizeSp.toInt(), settings),
-                    style = MaterialTheme.typography.titleMedium
+                SliderLabel(
+                    stringResource(R.string.settings_footnote_size),
+                    formatNumber(settings.footnoteSizeSp.toInt(), settings)
                 )
                 Slider(
                     value = settings.footnoteSizeSp,
@@ -307,10 +315,9 @@ fun SettingsScreen(
                     steps = 11
                 )
             }
-            Text(
-                text = "${stringResource(R.string.settings_line_spacing)}: " +
-                    String.format(Locale.US, "%.1f", settings.lineSpacing),
-                style = MaterialTheme.typography.titleMedium
+            SliderLabel(
+                stringResource(R.string.settings_line_spacing),
+                String.format(Locale.US, "%.1f", settings.lineSpacing)
             )
             Slider(
                 value = settings.lineSpacing,
@@ -323,23 +330,15 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = settings.textAlign == AzkarTextAlign.START,
-                    onClick = { onTextAlignChange(AzkarTextAlign.START) },
-                    label = { Text(stringResource(R.string.align_start)) }
-                )
-                FilterChip(
-                    selected = settings.textAlign == AzkarTextAlign.CENTER,
-                    onClick = { onTextAlignChange(AzkarTextAlign.CENTER) },
-                    label = { Text(stringResource(R.string.align_center)) }
-                )
-                FilterChip(
-                    selected = settings.textAlign == AzkarTextAlign.JUSTIFY,
-                    onClick = { onTextAlignChange(AzkarTextAlign.JUSTIFY) },
-                    label = { Text(stringResource(R.string.align_justify)) }
-                )
-            }
+            SegmentedChoice(
+                options = listOf(
+                    AzkarTextAlign.START to stringResource(R.string.align_start),
+                    AzkarTextAlign.CENTER to stringResource(R.string.align_center),
+                    AzkarTextAlign.JUSTIFY to stringResource(R.string.align_justify)
+                ),
+                selected = settings.textAlign,
+                onSelect = onTextAlignChange
+            )
             Spacer(Modifier.height(8.dp))
             SwitchRow(
                 title = stringResource(R.string.settings_keep_screen_on),
@@ -349,7 +348,7 @@ fun SettingsScreen(
         }
 
 
-        SettingsSection(title = stringResource(R.string.settings_counter)) {
+        SettingsSection(title = stringResource(R.string.settings_counter), icon = Icons.Filled.TouchApp) {
             SwitchRow(
                 title = stringResource(R.string.settings_show_counter),
                 checked = settings.showCounter,
@@ -361,23 +360,15 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.titleMedium
                 )
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = settings.counterStyle == CounterStyle.CIRCULAR,
-                        onClick = { onCounterStyleChange(CounterStyle.CIRCULAR) },
-                        label = { Text(stringResource(R.string.counter_circular)) }
-                    )
-                    FilterChip(
-                        selected = settings.counterStyle == CounterStyle.LINEAR,
-                        onClick = { onCounterStyleChange(CounterStyle.LINEAR) },
-                        label = { Text(stringResource(R.string.counter_linear)) }
-                    )
-                    FilterChip(
-                        selected = settings.counterStyle == CounterStyle.NUMBER,
-                        onClick = { onCounterStyleChange(CounterStyle.NUMBER) },
-                        label = { Text(stringResource(R.string.counter_number)) }
-                    )
-                }
+                SegmentedChoice(
+                    options = listOf(
+                        CounterStyle.CIRCULAR to stringResource(R.string.counter_circular),
+                        CounterStyle.LINEAR to stringResource(R.string.counter_linear),
+                        CounterStyle.NUMBER to stringResource(R.string.counter_number)
+                    ),
+                    selected = settings.counterStyle,
+                    onSelect = onCounterStyleChange
+                )
                 SwitchRow(
                     title = stringResource(R.string.settings_show_remaining),
                     subtitle = stringResource(R.string.settings_show_remaining_desc),
@@ -399,7 +390,7 @@ fun SettingsScreen(
             )
         }
 
-        SettingsSection(title = stringResource(R.string.settings_haptics)) {
+        SettingsSection(title = stringResource(R.string.settings_haptics), icon = Icons.Filled.Vibration) {
             SwitchRow(
                 title = stringResource(R.string.settings_haptics_master),
                 checked = settings.hapticsEnabled,
@@ -428,7 +419,7 @@ fun SettingsScreen(
             )
         }
 
-        SettingsSection(title = stringResource(R.string.settings_notifications)) {
+        SettingsSection(title = stringResource(R.string.settings_notifications), icon = Icons.Filled.Notifications) {
             SwitchRow(
                 title = stringResource(R.string.settings_reminders),
                 checked = settings.remindersEnabled,
@@ -444,7 +435,7 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.weight(1f)
                     )
-                    TextButton(onClick = {
+                    FilledTonalButton(onClick = {
                         pickTime(settings.morningMinutes) { minutes ->
                             onMorningMinutesChange(minutes)
                             ReminderScheduler.schedule(
@@ -452,6 +443,8 @@ fun SettingsScreen(
                             )
                         }
                     }) {
+                        Icon(Icons.Filled.Schedule, contentDescription = null)
+                        Spacer(Modifier.size(8.dp))
                         Text(formatMinutes(settings.morningMinutes))
                     }
                 }
@@ -464,7 +457,7 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.weight(1f)
                     )
-                    TextButton(onClick = {
+                    FilledTonalButton(onClick = {
                         pickTime(settings.eveningMinutes) { minutes ->
                             onEveningMinutesChange(minutes)
                             ReminderScheduler.schedule(
@@ -472,6 +465,8 @@ fun SettingsScreen(
                             )
                         }
                     }) {
+                        Icon(Icons.Filled.Schedule, contentDescription = null)
+                        Spacer(Modifier.size(8.dp))
                         Text(formatMinutes(settings.eveningMinutes))
                     }
                 }
@@ -501,41 +496,35 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.weight(1f)
                     )
-                    TextButton(onClick = {
+                    FilledTonalButton(onClick = {
                         pickTime(settings.sleepingMinutes) { minutes ->
                             onSleepingMinutesChange(minutes)
                             ReminderScheduler.scheduleSleeping(context, minutes)
                         }
                     }) {
+                        Icon(Icons.Filled.Schedule, contentDescription = null)
+                        Spacer(Modifier.size(8.dp))
                         Text(formatMinutes(settings.sleepingMinutes))
                     }
                 }
             }
         }
 
-        SettingsSection(title = stringResource(R.string.settings_other)) {
+        SettingsSection(title = stringResource(R.string.settings_other), icon = Icons.Filled.Tune) {
             Text(
                 text = stringResource(R.string.settings_starting_list),
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = settings.startingList == StartingList.AZKAR,
-                    onClick = { onStartingListChange(StartingList.AZKAR) },
-                    label = { Text(stringResource(R.string.tab_azkar)) }
-                )
-                FilterChip(
-                    selected = settings.startingList == StartingList.FAVORITES,
-                    onClick = { onStartingListChange(StartingList.FAVORITES) },
-                    label = { Text(stringResource(R.string.tab_favorites)) }
-                )
-                FilterChip(
-                    selected = settings.startingList == StartingList.TASBEEH,
-                    onClick = { onStartingListChange(StartingList.TASBEEH) },
-                    label = { Text(stringResource(R.string.tab_tasbeeh)) }
-                )
-            }
+            SegmentedChoice(
+                options = listOf(
+                    StartingList.AZKAR to stringResource(R.string.tab_azkar),
+                    StartingList.FAVORITES to stringResource(R.string.tab_favorites),
+                    StartingList.TASBEEH to stringResource(R.string.tab_tasbeeh)
+                ),
+                selected = settings.startingList,
+                onSelect = onStartingListChange
+            )
             Spacer(Modifier.height(8.dp))
             SwitchRow(
                 title = stringResource(R.string.settings_arabic_digits),
@@ -563,7 +552,7 @@ fun SettingsScreen(
             )
         }
 
-        SettingsSection(title = stringResource(R.string.about)) {
+        SettingsSection(title = stringResource(R.string.about), icon = Icons.Filled.Info) {
             Text(
                 text = stringResource(R.string.about_text),
                 style = MaterialTheme.typography.bodyMedium,
@@ -573,30 +562,100 @@ fun SettingsScreen(
     }
 }
 
+/**
+ * M3 settings section: tonal surfaceContainerLow card, section header
+ * with a leading icon in primary, titleMedium label.
+ */
 @Composable
 private fun SettingsSection(
     title: String,
+    icon: ImageVector,
     content: @Composable () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         ),
         shape = MaterialTheme.shapes.extraLarge
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(Modifier.height(12.dp))
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+                Spacer(Modifier.size(12.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+            Spacer(Modifier.height(16.dp))
             content()
         }
     }
 }
 
+/** Single-choice M3 segmented button row for 2-4 mutually exclusive options. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> SegmentedChoice(
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit
+) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, (value, label) ->
+            SegmentedButton(
+                selected = value == selected,
+                onClick = { onSelect(value) },
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = index,
+                    count = options.size
+                ),
+                icon = {
+                    if (value == selected) {
+                        Icon(
+                            Icons.Filled.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SegmentedButtonDefaults.IconSize)
+                        )
+                    }
+                },
+                label = { Text(label, maxLines = 1) }
+            )
+        }
+    }
+}
+
+/** Slider label row: title on one side, current value in primary. */
+@Composable
+private fun SliderLabel(title: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary
+        )
+    }
+}
+
+/**
+ * M3 settings switch row: whole row toggles (48dp+ touch target),
+ * headline bodyLarge + supporting bodyMedium, switch with check thumb.
+ */
 @Composable
 private fun SwitchRow(
     title: String,
@@ -608,7 +667,10 @@ private fun SwitchRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp)
+            .heightIn(min = 56.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(enabled = enabled) { onCheckedChange(!checked) }
+            .padding(vertical = 8.dp)
             .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -622,7 +684,23 @@ private fun SwitchRow(
                 )
             }
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+        Spacer(Modifier.size(16.dp))
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            enabled = enabled,
+            thumbContent = if (checked) {
+                {
+                    Icon(
+                        Icons.Filled.Check,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            } else {
+                null
+            }
+        )
     }
 }
 
@@ -634,8 +712,8 @@ private fun AccentPalettePicker(
     onSelect: (AccentPalette) -> Unit
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.alpha(if (dimmed) 0.45f else 1f)
     ) {
         AccentPalette.entries.forEach { palette ->
@@ -650,7 +728,7 @@ private fun AccentPalettePicker(
                             if (isSelected) {
                                 Modifier.border(
                                     width = 3.dp,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    color = MaterialTheme.colorScheme.primary,
                                     shape = CircleShape
                                 )
                             } else {
@@ -671,7 +749,7 @@ private fun AccentPalettePicker(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = palette.displayName,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.labelMedium,
                     color = if (isSelected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -697,9 +775,9 @@ private fun OrnamentPicker(
         listOf(6, 7, 8)
     )
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             rows.forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { style ->
                         OrnamentTile(
                             style = style,
@@ -721,16 +799,20 @@ private fun OrnamentTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = MaterialTheme.shapes.large
+    val borderColor by animateColorAsState(
+        targetValue = if (isSelected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.outlineVariant,
+        label = "ornamentTileBorder"
+    )
     Box(
         modifier = modifier
             .aspectRatio(1f)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             .border(
                 width = if (isSelected) 3.dp else 1.dp,
-                color = if (isSelected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.outlineVariant,
+                color = borderColor,
                 shape = shape
             )
             .clickable { onClick() },

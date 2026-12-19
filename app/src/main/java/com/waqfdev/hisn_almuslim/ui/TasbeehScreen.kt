@@ -8,15 +8,21 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.VolumeOff
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -33,7 +39,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.waqfdev.hisn_almuslim.R
 import com.waqfdev.hisn_almuslim.data.UserSettings
 import com.waqfdev.hisn_almuslim.ui.theme.toFontFamily
@@ -49,6 +54,7 @@ private val phrases = listOf(
     TasbeehPhrase("أَسْتَغْفِرُ الله", R.raw.great_allah_forgive_my_sin)
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -78,33 +84,31 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = stringResource(R.string.tab_tasbeeh),
             style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(Modifier.height(24.dp))
 
-        // Phrase picker (wraps into rows of chips via simple flow of two rows).
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            phrases.chunked(3).forEach { rowPhrases ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    rowPhrases.forEach { phrase ->
-                        val index = phrases.indexOf(phrase)
-                        FilterChip(
-                            selected = phraseIndex == index,
-                            onClick = {
-                                haptics.uiTap()
-                                phraseIndex = index
-                                count = 0
-                            },
-                            label = { Text(displayText(phrase.text, settings)) }
-                        )
-                    }
-                }
+        // Phrase picker: M3 filter chips in a flow row.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            phrases.forEachIndexed { index, phrase ->
+                FilterChip(
+                    selected = phraseIndex == index,
+                    onClick = {
+                        haptics.uiTap()
+                        phraseIndex = index
+                        count = 0
+                    },
+                    label = { Text(displayText(phrase.text, settings)) }
+                )
             }
         }
 
@@ -124,7 +128,10 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
                     label = { Text(formatNumber(value, settings)) }
                 )
             }
-            IconButton(onClick = { soundOn = !soundOn }) {
+            FilledIconToggleButton(
+                checked = soundOn,
+                onCheckedChange = { soundOn = it }
+            ) {
                 Icon(
                     imageVector = if (soundOn) Icons.Filled.VolumeUp
                     else Icons.Filled.VolumeOff,
@@ -137,9 +144,9 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
 
         Text(
             text = displayText(phrases[phraseIndex].text, settings),
-            fontFamily = settings.font.toFontFamily(),
-            fontSize = 40.sp,
-            lineHeight = 64.sp,
+            style = MaterialTheme.typography.displaySmall.copy(
+                fontFamily = settings.font.toFontFamily()
+            ),
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -155,6 +162,14 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
+        Spacer(Modifier.height(12.dp))
+        LinearProgressIndicator(
+            progress = { if (target == 0) 0f else count.toFloat() / target },
+            modifier = Modifier
+                .widthIn(max = 280.dp)
+                .fillMaxWidth(),
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        )
         Spacer(Modifier.height(24.dp))
         Button(
             onClick = {
@@ -171,12 +186,13 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
                 }
             },
             modifier = Modifier.size(160.dp),
-            shape = MaterialTheme.shapes.extraLarge
+            shape = CircleShape
         ) {
             Text(
                 text = displayText(phrases[phraseIndex].text, settings),
-                fontFamily = settings.font.toFontFamily(),
-                fontSize = 22.sp,
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontFamily = settings.font.toFontFamily()
+                ),
                 textAlign = TextAlign.Center
             )
         }

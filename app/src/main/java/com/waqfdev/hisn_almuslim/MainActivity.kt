@@ -5,16 +5,21 @@ import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.waqfdev.hisn_almuslim.data.UserPreferences
+import com.waqfdev.hisn_almuslim.data.ThemeMode
 import com.waqfdev.hisn_almuslim.data.UserSettings
 import com.waqfdev.hisn_almuslim.notifications.ReminderScheduler
 import com.waqfdev.hisn_almuslim.ui.HisnApp
@@ -39,6 +44,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by preferences.settings
                 .collectAsStateWithLifecycle(initialValue = UserSettings())
+            // Status/navigation bar icon contrast follows the APP theme,
+            // not just the system theme (edge-to-edge transparent bars).
+            val darkTheme = when (settings.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            val view = LocalView.current
+            SideEffect {
+                val controller = WindowCompat.getInsetsController(window, view)
+                controller.isAppearanceLightStatusBars = !darkTheme
+                controller.isAppearanceLightNavigationBars = !darkTheme
+            }
             HisnAlMuslimTheme(
                 themeMode = settings.themeMode,
                 dynamicColor = settings.dynamicColor,

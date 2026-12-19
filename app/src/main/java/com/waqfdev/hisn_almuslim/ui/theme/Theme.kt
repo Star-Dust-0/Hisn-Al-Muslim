@@ -3,7 +3,9 @@ package com.waqfdev.hisn_almuslim.ui.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -17,6 +19,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.waqfdev.hisn_almuslim.R
 import com.waqfdev.hisn_almuslim.data.AccentPalette
@@ -89,6 +92,16 @@ private fun paletteLightScheme(seeds: PaletteSeeds): ColorScheme {
         surfaceContainer = p.towardWhite(0.92f),
         surfaceContainerHigh = p.towardWhite(0.90f),
         surfaceContainerHighest = p.towardWhite(0.87f),
+        surfaceDim = p.towardWhite(0.86f),
+        surfaceBright = p.towardWhite(0.97f),
+        inverseSurface = p.towardBlack(0.78f),
+        inverseOnSurface = p.towardWhite(0.92f),
+        inversePrimary = p.towardWhite(0.55f),
+        error = Color(0xFFBA1A1A),
+        onError = Color.White,
+        errorContainer = Color(0xFFFFDAD6),
+        onErrorContainer = Color(0xFF410002),
+        scrim = Color.Black,
         outline = p.towardWhite(0.45f),
         outlineVariant = p.towardWhite(0.72f)
     )
@@ -121,36 +134,65 @@ private fun paletteDarkScheme(seeds: PaletteSeeds): ColorScheme {
         surfaceContainer = p.towardBlack(0.82f),
         surfaceContainerHigh = p.towardBlack(0.78f),
         surfaceContainerHighest = p.towardBlack(0.72f),
+        surfaceDim = p.towardBlack(0.90f),
+        surfaceBright = p.towardBlack(0.66f),
+        inverseSurface = p.towardWhite(0.88f),
+        inverseOnSurface = p.towardBlack(0.82f),
+        inversePrimary = p,
+        error = Color(0xFFFFB4AB),
+        onError = Color(0xFF690005),
+        errorContainer = Color(0xFF93000A),
+        onErrorContainer = Color(0xFFFFDAD6),
+        scrim = Color.Black,
         outline = p.towardWhite(0.35f),
         outlineVariant = p.towardBlack(0.55f)
     )
 }
 
-private val AppTypography = Typography(
-    headlineMedium = TextStyle(
+/**
+ * Full Material 3 type scale. Display/headline/title/label use Droid Kufi
+ * (the original app's UI font); body roles use Droid Naskh for Arabic
+ * readability. Sizes/line heights follow the M3 baseline scale.
+ */
+private fun kufi(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
+    TextStyle(
         fontFamily = DroidKufiFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 26.sp,
-        lineHeight = 36.sp
-    ),
-    titleLarge = TextStyle(
-        fontFamily = DroidKufiFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 20.sp,
-        lineHeight = 28.sp
-    ),
-    titleMedium = TextStyle(
-        fontFamily = DroidKufiFont,
-        fontSize = 16.sp,
-        lineHeight = 24.sp
-    ),
-    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 26.sp),
-    bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 22.sp),
-    labelLarge = TextStyle(
-        fontFamily = DroidKufiFont,
-        fontSize = 14.sp,
-        lineHeight = 20.sp
+        fontWeight = weight,
+        fontSize = size.sp,
+        lineHeight = line.sp
     )
+
+private fun naskh(size: Int, line: Int) = TextStyle(
+    fontFamily = DroidNaskhFont,
+    fontSize = size.sp,
+    lineHeight = line.sp
+)
+
+private val AppTypography = Typography(
+    displayLarge = kufi(57, 64),
+    displayMedium = kufi(45, 52),
+    displaySmall = kufi(36, 44),
+    headlineLarge = kufi(32, 40, FontWeight.Bold),
+    headlineMedium = kufi(28, 36, FontWeight.Bold),
+    headlineSmall = kufi(24, 32, FontWeight.Bold),
+    titleLarge = kufi(22, 28, FontWeight.Bold),
+    titleMedium = kufi(16, 24, FontWeight.Bold),
+    titleSmall = kufi(14, 20, FontWeight.Bold),
+    bodyLarge = naskh(16, 26),
+    bodyMedium = naskh(14, 22),
+    bodySmall = naskh(12, 18),
+    labelLarge = kufi(14, 20, FontWeight.Bold),
+    labelMedium = kufi(12, 16, FontWeight.Bold),
+    labelSmall = kufi(11, 16, FontWeight.Bold)
+)
+
+/** Material 3 shape scale: extraSmall 4 / small 8 / medium 12 / large 16 / extraLarge 28. */
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 @Composable
@@ -181,6 +223,7 @@ fun HisnAlMuslimTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = AppTypography,
+        shapes = AppShapes,
         content = content
     )
 }
