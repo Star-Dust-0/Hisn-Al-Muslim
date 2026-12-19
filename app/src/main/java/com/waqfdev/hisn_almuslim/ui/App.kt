@@ -1,0 +1,180 @@
+package com.waqfdev.hisn_almuslim.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.waqfdev.hisn_almuslim.R
+import com.waqfdev.hisn_almuslim.data.AzkarCategory
+import com.waqfdev.hisn_almuslim.data.AzkarParser
+import com.waqfdev.hisn_almuslim.data.UserPreferences
+import com.waqfdev.hisn_almuslim.data.UserSettings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private enum class Tab(val labelRes: Int, val icon: ImageVector) {
+    AZKAR(R.string.tab_azkar, Icons.Filled.MenuBook),
+    FAVORITES(R.string.tab_favorites, Icons.Filled.Bookmark),
+    TASBEEH(R.string.tab_tasbeeh, Icons.Filled.TouchApp),
+    SETTINGS(R.string.tab_settings, Icons.Filled.Settings)
+}
+
+/**
+ * Root composable. Navigation is simple state (no navigation library):
+ * a bottom bar for the four tabs, and the reader shown full-screen
+ * when a category is open.
+ *
+ * @param openCategoryId category to open on launch (from a reminder
+ *        notification: "27.1" morning, "27.2" evening), or null.
+ */
+@Composable
+fun HisnApp(openCategoryId: String? = null) {
+    val context = LocalContext.current
+    val preferences = remember { UserPreferences(context.applicationContext) }
+    val scope = rememberCoroutineScope()
+
+    val settings by preferences.settings
+        .collectAsStateWithLifecycle(initialValue = UserSettings())
+    val bookmarks by preferences.bookmarks
+        .collectAsStateWithLifecycle(initialValue = emptySet())
+    val recents by preferences.recents
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+
+    var categories by remember { mutableStateOf<List<AzkarCategory>?>(null) }
+    var selectedTab by remember { mutableStateOf(Tab.AZKAR) }
+    var openCategory by remember { mutableStateOf<AzkarCategory?>(null) }
+
+    LaunchedEffect(Unit) {
+        val loaded = withContext(Dispatchers.IO) {
+            AzkarParser.parse(context.applicationContext)
+        }
+        categories = loaded
+        if (openCategoryId != null) {
+            openCategory = loaded.firstOrNull { it.id == openCategoryId }
+        }
+    }
+
+    val loadedCategories = categories
+    if (loadedCategories == null) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    val currentCategory = openCategory
+    if (currentCategory != null) {
+        ReaderScreen(
+            category = currentCategory,
+            settings = settings,
+            isBookmarked = currentCategory.id in bookmarks,
+            onToggleBookmark = {
+                scope.launch { preferences.toggleBookmark(currentCategory.id) }
+            },
+            onTextSizeChange = { size ->
+                scope.launch { preferences.setTextSize(size) }
+            },
+            onBack = { openCategory = null }
+        )
+        return
+    }
+
+    fun open(category: AzkarCategory) {
+        openCategory = category
+        scope.launch { preferences.markRecent(category.id) }
+    }
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                Tab.entries.forEach { tab ->
+                    NavigationBarItem(
+                        selected = selectedTab == tab,
+                        onClick = { selectedTab = tab },
+                        icon = {
+                            Icon(
+                                tab.icon,
+                                contentDescription = stringResource(tab.labelRes)
+                            )
+                        },
+                        label = { Text(stringResource(tab.labelRes)) }
+                    )
+                }
+            }
+        }
+    ) { padding ->
+        val contentModifier = Modifier.padding(padding)
+        when (selectedTab) {
+            Tab.AZKAR -> HomeScreen(
+                categories = loadedCategories,
+                bookmarks = bookmarks,
+                recents = recents,
+                onOpenCategory = { open(it) },
+                onToggleBookmark = { id ->
+                    scope.launch { preferences.toggleBookmark(id) }
+                },
+                modifier = contentModifier
+            )
+            Tab.FAVORITES -> FavoritesScreen(
+                categories = loadedCategories,
+                bookmarks = bookmarks,
+                onOpenCategory = { open(it) },
+                onToggleBookmark = { id ->
+                    scope.launch { preferences.toggleBookmark(id) }
+                },
+                modifier = contentModifier
+            )
+            Tab.TASBEEH -> TasbeehScreen(
+                settings = settings,
+                modifier = contentModifier
+            )
+            Tab.SETTINGS -> SettingsScreen(
+                settings = settings,
+                onThemeModeChange = { scope.launch { preferences.setThemeMode(it) } },
+                onDynamicColorChange = {
+                    scope.launch { preferences.setDynamicColor(it) }
+                },
+                onFontChange = { scope.launch { preferences.setFont(it) } },
+                onTextSizeChange = { scope.launch { preferences.setTextSize(it) } },
+                onKeepScreenOnChange = {
+                    scope.launch { preferences.setKeepScreenOn(it) }
+                },
+                onVibrationChange = { scope.launch { preferences.setVibration(it) } },
+                onRemindersChange = {
+                    scope.launch { preferences.setRemindersEnabled(it) }
+                },
+                onMorningMinutesChange = {
+                    scope.launch { preferences.setMorningMinutes(it) }
+                },
+                onEveningMinutesChange = {
+                    scope.launch { preferences.setEveningMinutes(it) }
+                },
+                modifier = contentModifier
+            )
+        }
+    }
+}

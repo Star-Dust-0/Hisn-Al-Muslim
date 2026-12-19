@@ -1,0 +1,1467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fixed-locations>
+    <country code="AD">
+        <latitude>42.546245</latitude>
+        <longitude>1.601554</longitude>
+        <name-en>Andorra</name-en>
+        <name-ar>أندورا</name-ar>
+    </country>
+    <country code="AE">
+        <latitude>23.424076</latitude>
+        <longitude>53.847818</longitude>
+        <name-en>United Arab Emirates</name-en>
+        <name-ar>الإمارات العربية المتحدة</name-ar>
+    </country>
+    <country code="AF">
+        <latitude>33.93911</latitude>
+        <longitude>67.709953</longitude>
+        <name-en>Afghanistan</name-en>
+        <name-ar>أفغانستان</name-ar>
+    </country>
+    <country code="AG">
+        <latitude>17.060816</latitude>
+        <longitude>-61.796428</longitude>
+        <name-en>Antigua and Barbuda</name-en>
+        <name-ar>أنتيغوا وبربودا</name-ar>
+    </country>
+    <country code="AI">
+        <latitude>18.220554</latitude>
+        <longitude>-63.068615</longitude>
+        <name-en>Anguilla</name-en>
+        <name-ar>أنغيلا</name-ar>
+    </country>
+    <country code="AL">
+        <latitude>41.153332</latitude>
+        <longitude>20.168331</longitude>
+        <name-en>Albania</name-en>
+        <name-ar>ألبانيا</name-ar>
+    </country>
+    <country code="AM">
+        <latitude>40.069099</latitude>
+        <longitude>45.038189</longitude>
+        <name-en>Armenia</name-en>
+        <name-ar>أرمينيا</name-ar>
+    </country>
+    <country code="AN">
+        <latitude>12.226079</latitude>
+        <longitude>-69.060087</longitude>
+        <name-en>Netherlands Antilles</name-en>
+        <name-ar>جزر الأنتيل الهولندية</name-ar>
+    </country>
+    <country code="AO">
+        <latitude>-11.202692</latitude>
+        <longitude>17.873887</longitude>
+        <name-en>Angola</name-en>
+        <name-ar>أنغولا</name-ar>
+    </country>
+    <country code="AQ">
+        <latitude>-75.250973</latitude>
+        <longitude>-0.071389</longitude>
+        <name-en>Antarctica</name-en>
+        <name-ar>القارة القطبية الجنوبية</name-ar>
+    </country>
+    <country code="AR">
+        <latitude>-38.416097</latitude>
+        <longitude>-63.616672</longitude>
+        <name-en>Argentina</name-en>
+        <name-ar>الأرجنتين</name-ar>
+    </country>
+    <country code="AS">
+        <latitude>-14.270972</latitude>
+        <longitude>-170.132217</longitude>
+        <name-en>American Samoa</name-en>
+        <name-ar>ساموا الأمريكية</name-ar>
+    </country>
+    <country code="AT">
+        <latitude>47.516231</latitude>
+        <longitude>14.550072</longitude>
+        <name-en>Austria</name-en>
+        <name-ar>النمسا</name-ar>
+    </country>
+    <country code="AU">
+        <latitude>-25.274398</latitude>
+        <longitude>133.775136</longitude>
+        <name-en>Australia</name-en>
+        <name-ar>أستراليا</name-ar>
+    </country>
+    <country code="AW">
+        <latitude>12.52111</latitude>
+        <longitude>-69.968338</longitude>
+        <name-en>Aruba</name-en>
+        <name-ar>أروبا</name-ar>
+    </country>
+    <country code="AZ">
+        <latitude>40.143105</latitude>
+        <longitude>47.576927</longitude>
+        <name-en>Azerbaijan</name-en>
+        <name-ar>أذربيجان</name-ar>
+    </country>
+    <country code="BA">
+        <latitude>43.915886</latitude>
+        <longitude>17.679076</longitude>
+        <name-en>Bosnia and Herzegovina</name-en>
+        <name-ar>البوسنة والهرسك</name-ar>
+    </country>
+    <country code="BB">
+        <latitude>13.193887</latitude>
+        <longitude>-59.543198</longitude>
+        <name-en>Barbados</name-en>
+        <name-ar>بربادوس</name-ar>
+    </country>
+    <country code="BD">
+        <latitude>23.684994</latitude>
+        <longitude>90.356331</longitude>
+        <name-en>Bangladesh</name-en>
+        <name-ar>بنغلاديش</name-ar>
+    </country>
+    <country code="BE">
+        <latitude>50.503887</latitude>
+        <longitude>4.469936</longitude>
+        <name-en>Belgium</name-en>
+        <name-ar>بلجيكا</name-ar>
+    </country>
+    <country code="BF">
+        <latitude>12.238333</latitude>
+        <longitude>-1.561593</longitude>
+        <name-en>Burkina Faso</name-en>
+        <name-ar>بوركينا فاسو</name-ar>
+    </country>
+    <country code="BG">
+        <latitude>42.733883</latitude>
+        <longitude>25.48583</longitude>
+        <name-en>Bulgaria</name-en>
+        <name-ar>بلغاريا</name-ar>
+    </country>
+    <country code="BH">
+        <latitude>25.930414</latitude>
+        <longitude>50.637772</longitude>
+        <name-en>Bahrain</name-en>
+        <name-ar>البحرين</name-ar>
+    </country>
+    <country code="BI">
+        <latitude>-3.373056</latitude>
+        <longitude>29.918886</longitude>
+        <name-en>Burundi</name-en>
+        <name-ar>بوروندي</name-ar>
+    </country>
+    <country code="BJ">
+        <latitude>9.30769</latitude>
+        <longitude>2.315834</longitude>
+        <name-en>Benin</name-en>
+        <name-ar>بنين</name-ar>
+    </country>
+    <country code="BM">
+        <latitude>32.321384</latitude>
+        <longitude>-64.75737</longitude>
+        <name-en>Bermuda</name-en>
+        <name-ar>برمودا</name-ar>
+    </country>
+    <country code="BN">
+        <latitude>4.535277</latitude>
+        <longitude>114.727669</longitude>
+        <name-en>Brunei</name-en>
+        <name-ar>روني</name-ar>
+    </country>
+    <country code="BO">
+        <latitude>-16.290154</latitude>
+        <longitude>-63.588653</longitude>
+        <name-en>Bolivia</name-en>
+        <name-ar>بوليفيا</name-ar>
+    </country>
+    <country code="BR">
+        <latitude>-14.235004</latitude>
+        <longitude>-51.92528</longitude>
+        <name-en>Brazil</name-en>
+        <name-ar>البرازيل</name-ar>
+    </country>
+    <country code="BS">
+        <latitude>25.03428</latitude>
+        <longitude>-77.39628</longitude>
+        <name-en>Bahamas</name-en>
+        <name-ar>جزر البهاما</name-ar>
+    </country>
+    <country code="BT">
+        <latitude>27.514162</latitude>
+        <longitude>90.433601</longitude>
+        <name-en>Bhutan</name-en>
+        <name-ar>بوتان</name-ar>
+    </country>
+    <country code="BV">
+        <latitude>-54.423199</latitude>
+        <longitude>3.413194</longitude>
+        <name-en>Bouvet Island</name-en>
+        <name-ar>جزيرة بوفيت</name-ar>
+    </country>
+    <country code="BW">
+        <latitude>-22.328474</latitude>
+        <longitude>24.684866</longitude>
+        <name-en>Botswana</name-en>
+        <name-ar>بوتسوانا</name-ar>
+    </country>
+    <country code="BY">
+        <latitude>53.709807</latitude>
+        <longitude>27.953389</longitude>
+        <name-en>Belarus</name-en>
+        <name-ar>روسيا البيضاء</name-ar>
+    </country>
+    <country code="BZ">
+        <latitude>17.189877</latitude>
+        <longitude>-88.49765</longitude>
+        <name-en>Belize</name-en>
+        <name-ar>بليز</name-ar>
+    </country>
+    <country code="CA">
+        <latitude>56.130366</latitude>
+        <longitude>-106.346771</longitude>
+        <name-en>Canada</name-en>
+        <name-ar>كندا</name-ar>
+    </country>
+    <country code="CC">
+        <latitude>-12.164165</latitude>
+        <longitude>96.870956</longitude>
+        <name-en>Cocos [Keeling] Islands</name-en>
+        <name-ar>جزر كوكوس [كيلينغ]</name-ar>
+    </country>
+    <country code="CD">
+        <latitude>-4.038333</latitude>
+        <longitude>21.758664</longitude>
+        <name-en>Congo [DRC]</name-en>
+        <name-ar>الكونغو [DRC]</name-ar>
+    </country>
+    <country code="CF">
+        <latitude>6.611111</latitude>
+        <longitude>20.939444</longitude>
+        <name-en>Central African Republic</name-en>
+        <name-ar>جمهورية افريقيا الوسطى</name-ar>
+    </country>
+    <country code="CG">
+        <latitude>-0.228021</latitude>
+        <longitude>15.827659</longitude>
+        <name-en>Congo [Republic]</name-en>
+        <name-ar>الكونغو [الجمهورية]</name-ar>
+    </country>
+    <country code="CH">
+        <latitude>46.818188</latitude>
+        <longitude>8.227512</longitude>
+        <name-en>Switzerland</name-en>
+        <name-ar>سويسرا</name-ar>
+    </country>
+    <country code="CI">
+        <latitude>7.539989</latitude>
+        <longitude>-5.54708</longitude>
+        <name-en>Côte d'Ivoire</name-en>
+        <name-ar>كوت ديفوار</name-ar>
+    </country>
+    <country code="CK">
+        <latitude>-21.236736</latitude>
+        <longitude>-159.777671</longitude>
+        <name-en>Cook Islands</name-en>
+        <name-ar>جزر كوك</name-ar>
+    </country>
+    <country code="CL">
+        <latitude>-35.675147</latitude>
+        <longitude>-71.542969</longitude>
+        <name-en>Chile</name-en>
+        <name-ar>تشيلي</name-ar>
+    </country>
+    <country code="CM">
+        <latitude>7.369722</latitude>
+        <longitude>12.354722</longitude>
+        <name-en>Cameroon</name-en>
+        <name-ar>الكاميرون</name-ar>
+    </country>
+    <country code="CN">
+        <latitude>35.86166</latitude>
+        <longitude>104.195397</longitude>
+        <name-en>China</name-en>
+        <name-ar>الصين</name-ar>
+    </country>
+    <country code="CO">
+        <latitude>4.570868</latitude>
+        <longitude>-74.297333</longitude>
+        <name-en>Colombia</name-en>
+        <name-ar>كولومبيا</name-ar>
+    </country>
+    <country code="CR">
+        <latitude>9.748917</latitude>
+        <longitude>-83.753428</longitude>
+        <name-en>Costa Rica</name-en>
+        <name-ar>كوستا ريكا</name-ar>
+    </country>
+    <country code="CU">
+        <latitude>21.521757</latitude>
+        <longitude>-77.781167</longitude>
+        <name-en>Cuba</name-en>
+        <name-ar>كوبا</name-ar>
+    </country>
+    <country code="CV">
+        <latitude>16.002082</latitude>
+        <longitude>-24.013197</longitude>
+        <name-en>Cape Verde</name-en>
+        <name-ar>الرأس الأخضر</name-ar>
+    </country>
+    <country code="CX">
+        <latitude>-10.447525</latitude>
+        <longitude>105.690449</longitude>
+        <name-en>Christmas Island</name-en>
+        <name-ar>جزيرة الكريسماس</name-ar>
+    </country>
+    <country code="CY">
+        <latitude>35.126413</latitude>
+        <longitude>33.429859</longitude>
+        <name-en>Cyprus</name-en>
+        <name-ar>قبرص</name-ar>
+    </country>
+    <country code="CZ">
+        <latitude>49.817492</latitude>
+        <longitude>15.472962</longitude>
+        <name-en>Czech Republic</name-en>
+        <name-ar>الجمهورية التشيكية</name-ar>
+    </country>
+    <country code="DE">
+        <latitude>51.165691</latitude>
+        <longitude>10.451526</longitude>
+        <name-en>Germany</name-en>
+        <name-ar>ألمانيا</name-ar>
+    </country>
+    <country code="DJ">
+        <latitude>11.825138</latitude>
+        <longitude>42.590275</longitude>
+        <name-en>Djibouti</name-en>
+        <name-ar>جيبوتي</name-ar>
+    </country>
+    <country code="DK">
+        <latitude>56.26392</latitude>
+        <longitude>9.501785</longitude>
+        <name-en>Denmark</name-en>
+        <name-ar>الدنمارك</name-ar>
+    </country>
+    <country code="DM">
+        <latitude>15.414999</latitude>
+        <longitude>-61.370976</longitude>
+        <name-en>Dominica</name-en>
+        <name-ar>دومينيكا</name-ar>
+    </country>
+    <country code="DO">
+        <latitude>18.735693</latitude>
+        <longitude>-70.162651</longitude>
+        <name-en>Dominican Republic</name-en>
+        <name-ar>جمهورية الدومينيكان</name-ar>
+    </country>
+    <country code="DZ">
+        <latitude>28.033886</latitude>
+        <longitude>1.659626</longitude>
+        <name-en>Algeria</name-en>
+        <name-ar>الجزائر</name-ar>
+    </country>
+    <country code="EC">
+        <latitude>-1.831239</latitude>
+        <longitude>-78.183406</longitude>
+        <name-en>Ecuador</name-en>
+        <name-ar>الاكوادور</name-ar>
+    </country>
+    <country code="EE">
+        <latitude>58.595272</latitude>
+        <longitude>25.013607</longitude>
+        <name-en>Estonia</name-en>
+        <name-ar>استونيا</name-ar>
+    </country>
+    <country code="EG">
+        <latitude>26.820553</latitude>
+        <longitude>30.802498</longitude>
+        <name-en>Egypt</name-en>
+        <name-ar>مصر</name-ar>
+    </country>
+    <country code="EH">
+        <latitude>24.215527</latitude>
+        <longitude>-12.885834</longitude>
+        <name-en>Western Sahara</name-en>
+        <name-ar>الصحراء الغربية</name-ar>
+    </country>
+    <country code="ER">
+        <latitude>15.179384</latitude>
+        <longitude>39.782334</longitude>
+        <name-en>Eritrea</name-en>
+        <name-ar>إريتريا</name-ar>
+    </country>
+    <country code="ES">
+        <latitude>40.463667</latitude>
+        <longitude>-3.74922</longitude>
+        <name-en>Spain</name-en>
+        <name-ar>إسبانيا</name-ar>
+    </country>
+    <country code="ET">
+        <latitude>9.145</latitude>
+        <longitude>40.489673</longitude>
+        <name-en>Ethiopia</name-en>
+        <name-ar>أثيوبيا</name-ar>
+    </country>
+    <country code="FI">
+        <latitude>61.92411</latitude>
+        <longitude>25.748151</longitude>
+        <name-en>Finland</name-en>
+        <name-ar>فنلندا</name-ar>
+    </country>
+    <country code="FJ">
+        <latitude>-16.578193</latitude>
+        <longitude>179.414413</longitude>
+        <name-en>Fiji</name-en>
+        <name-ar>فيجي</name-ar>
+    </country>
+    <country code="FK">
+        <latitude>-51.796253</latitude>
+        <longitude>-59.523613</longitude>
+        <name-en>Falkland Islands [Islas Malvinas]</name-en>
+        <name-ar>جزر فوكلاند [مالفيناس]</name-ar>
+    </country>
+    <country code="FM">
+        <latitude>7.425554</latitude>
+        <longitude>150.550812</longitude>
+        <name-en>Micronesia</name-en>
+        <name-ar>ميكرونيزيا</name-ar>
+    </country>
+    <country code="FO">
+        <latitude>61.892635</latitude>
+        <longitude>-6.911806</longitude>
+        <name-en>Faroe Islands</name-en>
+        <name-ar>جزر فارو</name-ar>
+    </country>
+    <country code="FR">
+        <latitude>46.227638</latitude>
+        <longitude>2.213749</longitude>
+        <name-en>France</name-en>
+        <name-ar>فرنسا</name-ar>
+    </country>
+    <country code="GA">
+        <latitude>-0.803689</latitude>
+        <longitude>11.609444</longitude>
+        <name-en>Gabon</name-en>
+        <name-ar>الغابون</name-ar>
+    </country>
+    <country code="GB">
+        <latitude>55.378051</latitude>
+        <longitude>-3.435973</longitude>
+        <name-en>United Kingdom</name-en>
+        <name-ar>المملكة المتحدة</name-ar>
+    </country>
+    <country code="GD">
+        <latitude>12.262776</latitude>
+        <longitude>-61.604171</longitude>
+        <name-en>Grenada</name-en>
+        <name-ar>غرينادا</name-ar>
+    </country>
+    <country code="GE">
+        <latitude>42.315407</latitude>
+        <longitude>43.356892</longitude>
+        <name-en>Georgia</name-en>
+        <name-ar>جورجيا</name-ar>
+    </country>
+    <country code="GF">
+        <latitude>3.933889</latitude>
+        <longitude>-53.125782</longitude>
+        <name-en>French Guiana</name-en>
+        <name-ar>جيانا الفرنسية</name-ar>
+    </country>
+    <country code="GG">
+        <latitude>49.465691</latitude>
+        <longitude>-2.585278</longitude>
+        <name-en>Guernsey</name-en>
+        <name-ar>غيرنسي</name-ar>
+    </country>
+    <country code="GH">
+        <latitude>7.946527</latitude>
+        <longitude>-1.023194</longitude>
+        <name-en>Ghana</name-en>
+        <name-ar>غانا</name-ar>
+    </country>
+    <country code="GI">
+        <latitude>36.137741</latitude>
+        <longitude>-5.345374</longitude>
+        <name-en>Gibraltar</name-en>
+        <name-ar>جبل طارق</name-ar>
+    </country>
+    <country code="GL">
+        <latitude>71.706936</latitude>
+        <longitude>-42.604303</longitude>
+        <name-en>Greenland</name-en>
+        <name-ar>غرينلاند</name-ar>
+    </country>
+    <country code="GM">
+        <latitude>13.443182</latitude>
+        <longitude>-15.310139</longitude>
+        <name-en>Gambia</name-en>
+        <name-ar>غامبيا</name-ar>
+    </country>
+    <country code="GN">
+        <latitude>9.945587</latitude>
+        <longitude>-9.696645</longitude>
+        <name-en>Guinea</name-en>
+        <name-ar>غينيا</name-ar>
+    </country>
+    <country code="GP">
+        <latitude>16.995971</latitude>
+        <longitude>-62.067641</longitude>
+        <name-en>Guadeloupe</name-en>
+        <name-ar>غوادلوب</name-ar>
+    </country>
+    <country code="GQ">
+        <latitude>1.650801</latitude>
+        <longitude>10.267895</longitude>
+        <name-en>Equatorial Guinea</name-en>
+        <name-ar>غينيا الاستوائية</name-ar>
+    </country>
+    <country code="GR">
+        <latitude>39.074208</latitude>
+        <longitude>21.824312</longitude>
+        <name-en>Greece</name-en>
+        <name-ar>يونان</name-ar>
+    </country>
+    <country code="GS">
+        <latitude>-54.429579</latitude>
+        <longitude>-36.587909</longitude>
+        <name-en>South Georgia and the South Sandwich Islands</name-en>
+        <name-ar>جورجيا الجنوبية وجزر ساندويتش الجنوبية</name-ar>
+    </country>
+    <country code="GT">
+        <latitude>15.783471</latitude>
+        <longitude>-90.230759</longitude>
+        <name-en>Guatemala</name-en>
+        <name-ar>غواتيمالا</name-ar>
+    </country>
+    <country code="GU">
+        <latitude>13.444304</latitude>
+        <longitude>144.793731</longitude>
+        <name-en>Guam</name-en>
+        <name-ar>غوام</name-ar>
+    </country>
+    <country code="GW">
+        <latitude>11.803749</latitude>
+        <longitude>-15.180413</longitude>
+        <name-en>Guinea-Bissau</name-en>
+        <name-ar>غينيا-بيساو</name-ar>
+    </country>
+    <country code="GY">
+        <latitude>4.860416</latitude>
+        <longitude>-58.93018</longitude>
+        <name-en>Guyana</name-en>
+        <name-ar>غيانا</name-ar>
+    </country>
+    <country code="GZ">
+        <latitude>31.354676</latitude>
+        <longitude>34.308825</longitude>
+        <name-en>Gaza Strip</name-en>
+        <name-ar>قطاع غزة</name-ar>
+    </country>
+    <country code="HK">
+        <latitude>22.396428</latitude>
+        <longitude>114.109497</longitude>
+        <name-en>Hong Kong</name-en>
+        <name-ar>هونغ كونغ</name-ar>
+    </country>
+    <country code="HM">
+        <latitude>-53.08181</latitude>
+        <longitude>73.504158</longitude>
+        <name-en>Heard Island and McDonald Islands</name-en>
+        <name-ar>جزيرة هيرد وجزر ماكدونالد</name-ar>
+    </country>
+    <country code="HN">
+        <latitude>15.199999</latitude>
+        <longitude>-86.241905</longitude>
+        <name-en>Honduras</name-en>
+        <name-ar>هندوراس</name-ar>
+    </country>
+    <country code="HR">
+        <latitude>45.1</latitude>
+        <longitude>15.2</longitude>
+        <name-en>Croatia</name-en>
+        <name-ar>كرواتيا</name-ar>
+    </country>
+    <country code="HT">
+        <latitude>18.971187</latitude>
+        <longitude>-72.285215</longitude>
+        <name-en>Haiti</name-en>
+        <name-ar>هايتي</name-ar>
+    </country>
+    <country code="HU">
+        <latitude>47.162494</latitude>
+        <longitude>19.503304</longitude>
+        <name-en>Hungary</name-en>
+        <name-ar>هنغاريا</name-ar>
+    </country>
+    <country code="ID">
+        <latitude>-0.789275</latitude>
+        <longitude>113.921327</longitude>
+        <name-en>Indonesia</name-en>
+        <name-ar>أندونيسيا</name-ar>
+    </country>
+    <country code="IE">
+        <latitude>53.41291</latitude>
+        <longitude>-8.24389</longitude>
+        <name-en>Ireland</name-en>
+        <name-ar>أيرلندا</name-ar>
+    </country>
+    <country code="IL">
+        <latitude>31.046051</latitude>
+        <longitude>34.851612</longitude>
+        <name-en>Israel</name-en>
+        <name-ar>إسرائيل</name-ar>
+    </country>
+    <country code="IM">
+        <latitude>54.236107</latitude>
+        <longitude>-4.548056</longitude>
+        <name-en>Isle of Man</name-en>
+        <name-ar>جزيرة مان</name-ar>
+    </country>
+    <country code="IN">
+        <latitude>20.593684</latitude>
+        <longitude>78.96288</longitude>
+        <name-en>India</name-en>
+        <name-ar>الهند</name-ar>
+    </country>
+    <country code="IO">
+        <latitude>-6.343194</latitude>
+        <longitude>71.876519</longitude>
+        <name-en>British Indian Ocean Territory</name-en>
+        <name-ar>إقليم المحيط الهندي البريطاني</name-ar>
+    </country>
+    <country code="IQ">
+        <latitude>33.223191</latitude>
+        <longitude>43.679291</longitude>
+        <name-en>Iraq</name-en>
+        <name-ar>العراق</name-ar>
+    </country>
+    <country code="IR">
+        <latitude>32.427908</latitude>
+        <longitude>53.688046</longitude>
+        <name-en>Iran</name-en>
+        <name-ar>إيران</name-ar>
+    </country>
+    <country code="IS">
+        <latitude>64.963051</latitude>
+        <longitude>-19.020835</longitude>
+        <name-en>Iceland</name-en>
+        <name-ar>أيسلندا</name-ar>
+    </country>
+    <country code="IT">
+        <latitude>41.87194</latitude>
+        <longitude>12.56738</longitude>
+        <name-en>Italy</name-en>
+        <name-ar>إيطاليا</name-ar>
+    </country>
+    <country code="JE">
+        <latitude>49.214439</latitude>
+        <longitude>-2.13125</longitude>
+        <name-en>Jersey</name-en>
+        <name-ar>جيرسي</name-ar>
+    </country>
+    <country code="JM">
+        <latitude>18.109581</latitude>
+        <longitude>-77.297508</longitude>
+        <name-en>Jamaica</name-en>
+        <name-ar>جامايكا</name-ar>
+    </country>
+    <country code="JO">
+        <latitude>30.585164</latitude>
+        <longitude>36.238414</longitude>
+        <name-en>Jordan</name-en>
+        <name-ar>الأردن</name-ar>
+    </country>
+    <country code="JP">
+        <latitude>36.204824</latitude>
+        <longitude>138.252924</longitude>
+        <name-en>Japan</name-en>
+        <name-ar>اليابان</name-ar>
+    </country>
+    <country code="KE">
+        <latitude>-0.023559</latitude>
+        <longitude>37.906193</longitude>
+        <name-en>Kenya</name-en>
+        <name-ar>كينيا</name-ar>
+    </country>
+    <country code="KG">
+        <latitude>41.20438</latitude>
+        <longitude>74.766098</longitude>
+        <name-en>Kyrgyzstan</name-en>
+        <name-ar>قيرغيزستان</name-ar>
+    </country>
+    <country code="KH">
+        <latitude>12.565679</latitude>
+        <longitude>104.990963</longitude>
+        <name-en>Cambodia</name-en>
+        <name-ar>كمبوديا</name-ar>
+    </country>
+    <country code="KI">
+        <latitude>-3.370417</latitude>
+        <longitude>-168.734039</longitude>
+        <name-en>Kiribati</name-en>
+        <name-ar>كيريباس</name-ar>
+    </country>
+    <country code="KM">
+        <latitude>-11.875001</latitude>
+        <longitude>43.872219</longitude>
+        <name-en>Comoros</name-en>
+        <name-ar>جزر القمر</name-ar>
+    </country>
+    <country code="KN">
+        <latitude>17.357822</latitude>
+        <longitude>-62.782998</longitude>
+        <name-en>Saint Kitts and Nevis</name-en>
+        <name-ar>سانت كيتس ونيفيس</name-ar>
+    </country>
+    <country code="KP">
+        <latitude>40.339852</latitude>
+        <longitude>127.510093</longitude>
+        <name-en>North Korea</name-en>
+        <name-ar>كوريا الشمالية</name-ar>
+    </country>
+    <country code="KR">
+        <latitude>35.907757</latitude>
+        <longitude>127.766922</longitude>
+        <name-en>South Korea</name-en>
+        <name-ar>كوريا الجنوبية</name-ar>
+    </country>
+    <country code="KW">
+        <latitude>29.31166</latitude>
+        <longitude>47.481766</longitude>
+        <name-en>Kuwait</name-en>
+        <name-ar>الكويت</name-ar>
+    </country>
+    <country code="KY">
+        <latitude>19.513469</latitude>
+        <longitude>-80.566956</longitude>
+        <name-en>Cayman Islands</name-en>
+        <name-ar>جزر كايمان</name-ar>
+    </country>
+    <country code="KZ">
+        <latitude>48.019573</latitude>
+        <longitude>66.923684</longitude>
+        <name-en>Kazakhstan</name-en>
+        <name-ar>كازاخستان</name-ar>
+    </country>
+    <country code="LA">
+        <latitude>19.85627</latitude>
+        <longitude>102.495496</longitude>
+        <name-en>Laos</name-en>
+        <name-ar>لاوس</name-ar>
+    </country>
+    <country code="LB">
+        <latitude>33.854721</latitude>
+        <longitude>35.862285</longitude>
+        <name-en>Lebanon</name-en>
+        <name-ar>لبنان</name-ar>
+    </country>
+    <country code="LC">
+        <latitude>13.909444</latitude>
+        <longitude>-60.978893</longitude>
+        <name-en>Saint Lucia</name-en>
+        <name-ar>سانت لوسيا</name-ar>
+    </country>
+    <country code="LI">
+        <latitude>47.166</latitude>
+        <longitude>9.555373</longitude>
+        <name-en>Liechtenstein</name-en>
+        <name-ar>ليشتنشتاين</name-ar>
+    </country>
+    <country code="LK">
+        <latitude>7.873054</latitude>
+        <longitude>80.771797</longitude>
+        <name-en>Sri Lanka</name-en>
+        <name-ar>سيريلانكا</name-ar>
+    </country>
+    <country code="LR">
+        <latitude>6.428055</latitude>
+        <longitude>-9.429499</longitude>
+        <name-en>Liberia</name-en>
+        <name-ar>ليبيريا</name-ar>
+    </country>
+    <country code="LS">
+        <latitude>-29.609988</latitude>
+        <longitude>28.233608</longitude>
+        <name-en>Lesotho</name-en>
+        <name-ar>ليسوتو</name-ar>
+    </country>
+    <country code="LT">
+        <latitude>55.169438</latitude>
+        <longitude>23.881275</longitude>
+        <name-en>Lithuania</name-en>
+        <name-ar>ليتوانيا</name-ar>
+    </country>
+    <country code="LU">
+        <latitude>49.815273</latitude>
+        <longitude>6.129583</longitude>
+        <name-en>Luxembourg</name-en>
+        <name-ar>لوكسمبورغ</name-ar>
+    </country>
+    <country code="LV">
+        <latitude>56.879635</latitude>
+        <longitude>24.603189</longitude>
+        <name-en>Latvia</name-en>
+        <name-ar>لاتفيا</name-ar>
+    </country>
+    <country code="LY">
+        <latitude>26.3351</latitude>
+        <longitude>17.228331</longitude>
+        <name-en>Libya</name-en>
+        <name-ar>ليبيا</name-ar>
+    </country>
+    <country code="MA">
+        <latitude>31.791702</latitude>
+        <longitude>-7.09262</longitude>
+        <name-en>Morocco</name-en>
+        <name-ar>المغرب</name-ar>
+    </country>
+    <country code="MC">
+        <latitude>43.750298</latitude>
+        <longitude>7.412841</longitude>
+        <name-en>Monaco</name-en>
+        <name-ar>موناكو</name-ar>
+    </country>
+    <country code="MD">
+        <latitude>47.411631</latitude>
+        <longitude>28.369885</longitude>
+        <name-en>Moldova</name-en>
+        <name-ar>مولدوفا</name-ar>
+    </country>
+    <country code="ME">
+        <latitude>42.708678</latitude>
+        <longitude>19.37439</longitude>
+        <name-en>Montenegro</name-en>
+        <name-ar>الجبل الأسود</name-ar>
+    </country>
+    <country code="MG">
+        <latitude>-18.766947</latitude>
+        <longitude>46.869107</longitude>
+        <name-en>Madagascar</name-en>
+        <name-ar>مدغشقر</name-ar>
+    </country>
+    <country code="MH">
+        <latitude>7.131474</latitude>
+        <longitude>171.184478</longitude>
+        <name-en>Marshall Islands</name-en>
+        <name-ar>جزر مارشال</name-ar>
+    </country>
+    <country code="MK">
+        <latitude>41.608635</latitude>
+        <longitude>21.745275</longitude>
+        <name-en>Macedonia [FYROM]</name-en>
+        <name-ar>مقدونيا [جمهورية مقدونيا اليوغوسلافية السابقة]</name-ar>
+    </country>
+    <country code="ML">
+        <latitude>17.570692</latitude>
+        <longitude>-3.996166</longitude>
+        <name-en>Mali</name-en>
+        <name-ar>مالي</name-ar>
+    </country>
+    <country code="MM">
+        <latitude>21.913965</latitude>
+        <longitude>95.956223</longitude>
+        <name-en>Myanmar [Burma]</name-en>
+        <name-ar>ميانمار (بورما)</name-ar>
+    </country>
+    <country code="MN">
+        <latitude>46.862496</latitude>
+        <longitude>103.846656</longitude>
+        <name-en>Mongolia</name-en>
+        <name-ar>منغوليا</name-ar>
+    </country>
+    <country code="MO">
+        <latitude>22.198745</latitude>
+        <longitude>113.543873</longitude>
+        <name-en>Macau</name-en>
+        <name-ar>ماكاو</name-ar>
+    </country>
+    <country code="MP">
+        <latitude>17.33083</latitude>
+        <longitude>145.38469</longitude>
+        <name-en>Northern Mariana Islands</name-en>
+        <name-ar>جزر ماريانا الشمالية</name-ar>
+    </country>
+    <country code="MQ">
+        <latitude>14.641528</latitude>
+        <longitude>-61.024174</longitude>
+        <name-en>Martinique</name-en>
+        <name-ar>مارتينيك</name-ar>
+    </country>
+    <country code="MR">
+        <latitude>21.00789</latitude>
+        <longitude>-10.940835</longitude>
+        <name-en>Mauritania</name-en>
+        <name-ar>موريتانيا</name-ar>
+    </country>
+    <country code="MS">
+        <latitude>16.742498</latitude>
+        <longitude>-62.187366</longitude>
+        <name-en>Montserrat</name-en>
+        <name-ar>مونتسيرات</name-ar>
+    </country>
+    <country code="MT">
+        <latitude>35.937496</latitude>
+        <longitude>14.375416</longitude>
+        <name-en>Malta</name-en>
+        <name-ar>مالطا</name-ar>
+    </country>
+    <country code="MU">
+        <latitude>-20.348404</latitude>
+        <longitude>57.552152</longitude>
+        <name-en>Mauritius</name-en>
+        <name-ar>موريشيوس</name-ar>
+    </country>
+    <country code="MV">
+        <latitude>3.202778</latitude>
+        <longitude>73.22068</longitude>
+        <name-en>Maldives</name-en>
+        <name-ar>جزر المالديف</name-ar>
+    </country>
+    <country code="MW">
+        <latitude>-13.254308</latitude>
+        <longitude>34.301525</longitude>
+        <name-en>Malawi</name-en>
+        <name-ar>ملاوي</name-ar>
+    </country>
+    <country code="MX">
+        <latitude>23.634501</latitude>
+        <longitude>-102.552784</longitude>
+        <name-en>Mexico</name-en>
+        <name-ar>المكسيك</name-ar>
+    </country>
+    <country code="MY">
+        <latitude>4.210484</latitude>
+        <longitude>101.975766</longitude>
+        <name-en>Malaysia</name-en>
+        <name-ar>ماليزيا</name-ar>
+    </country>
+    <country code="MZ">
+        <latitude>-18.665695</latitude>
+        <longitude>35.529562</longitude>
+        <name-en>Mozambique</name-en>
+        <name-ar>موزمبيق</name-ar>
+    </country>
+    <country code="NA">
+        <latitude>-22.95764</latitude>
+        <longitude>18.49041</longitude>
+        <name-en>Namibia</name-en>
+        <name-ar>ناميبيا</name-ar>
+    </country>
+    <country code="NC">
+        <latitude>-20.904305</latitude>
+        <longitude>165.618042</longitude>
+        <name-en>New Caledonia</name-en>
+        <name-ar>كاليدونيا الجديدة</name-ar>
+    </country>
+    <country code="NE">
+        <latitude>17.607789</latitude>
+        <longitude>8.081666</longitude>
+        <name-en>Niger</name-en>
+        <name-ar>النيجر</name-ar>
+    </country>
+    <country code="NF">
+        <latitude>-29.040835</latitude>
+        <longitude>167.954712</longitude>
+        <name-en>Norfolk Island</name-en>
+        <name-ar>جزيرة نورفولك</name-ar>
+    </country>
+    <country code="NG">
+        <latitude>9.081999</latitude>
+        <longitude>8.675277</longitude>
+        <name-en>Nigeria</name-en>
+        <name-ar>نيجيريا</name-ar>
+    </country>
+    <country code="NI">
+        <latitude>12.865416</latitude>
+        <longitude>-85.207229</longitude>
+        <name-en>Nicaragua</name-en>
+        <name-ar>نيكاراغوا</name-ar>
+    </country>
+    <country code="NL">
+        <latitude>52.132633</latitude>
+        <longitude>5.291266</longitude>
+        <name-en>Netherlands</name-en>
+        <name-ar>هولندا</name-ar>
+    </country>
+    <country code="NO">
+        <latitude>60.472024</latitude>
+        <longitude>8.468946</longitude>
+        <name-en>Norway</name-en>
+        <name-ar>النرويج</name-ar>
+    </country>
+    <country code="NP">
+        <latitude>28.394857</latitude>
+        <longitude>84.124008</longitude>
+        <name-en>Nepal</name-en>
+        <name-ar>نيبال</name-ar>
+    </country>
+    <country code="NR">
+        <latitude>-0.522778</latitude>
+        <longitude>166.931503</longitude>
+        <name-en>Nauru</name-en>
+        <name-ar>ناورو</name-ar>
+    </country>
+    <country code="NU">
+        <latitude>-19.054445</latitude>
+        <longitude>-169.867233</longitude>
+        <name-en>Niue</name-en>
+        <name-ar>نيوي</name-ar>
+    </country>
+    <country code="NZ">
+        <latitude>-40.900557</latitude>
+        <longitude>174.885971</longitude>
+        <name-en>New Zealand</name-en>
+        <name-ar>نيوزيلندا</name-ar>
+    </country>
+    <country code="OM">
+        <latitude>21.512583</latitude>
+        <longitude>55.923255</longitude>
+        <name-en>Oman</name-en>
+        <name-ar>يا شيخ</name-ar>
+    </country>
+    <country code="PA">
+        <latitude>8.537981</latitude>
+        <longitude>-80.782127</longitude>
+        <name-en>Panama</name-en>
+        <name-ar>بناما</name-ar>
+    </country>
+    <country code="PE">
+        <latitude>-9.189967</latitude>
+        <longitude>-75.015152</longitude>
+        <name-en>Peru</name-en>
+        <name-ar>بيرو</name-ar>
+    </country>
+    <country code="PF">
+        <latitude>-17.679742</latitude>
+        <longitude>-149.406843</longitude>
+        <name-en>French Polynesia</name-en>
+        <name-ar>بولينيزيا الفرنسية</name-ar>
+    </country>
+    <country code="PG">
+        <latitude>-6.314993</latitude>
+        <longitude>143.95555</longitude>
+        <name-en>Papua New Guinea</name-en>
+        <name-ar>بابوا غينيا الجديدة</name-ar>
+    </country>
+    <country code="PH">
+        <latitude>12.879721</latitude>
+        <longitude>121.774017</longitude>
+        <name-en>Philippines</name-en>
+        <name-ar>الفلبين</name-ar>
+    </country>
+    <country code="PK">
+        <latitude>30.375321</latitude>
+        <longitude>69.345116</longitude>
+        <name-en>Pakistan</name-en>
+        <name-ar>باكستان</name-ar>
+    </country>
+    <country code="PL">
+        <latitude>51.919438</latitude>
+        <longitude>19.145136</longitude>
+        <name-en>Poland</name-en>
+        <name-ar>بولندا</name-ar>
+    </country>
+    <country code="PM">
+        <latitude>46.941936</latitude>
+        <longitude>-56.27111</longitude>
+        <name-en>Saint Pierre and Miquelon</name-en>
+        <name-ar>سان بيار وميكلون</name-ar>
+    </country>
+    <country code="PN">
+        <latitude>-24.703615</latitude>
+        <longitude>-127.439308</longitude>
+        <name-en>Pitcairn Islands</name-en>
+        <name-ar>جزر بيتكيرن</name-ar>
+    </country>
+    <country code="PR">
+        <latitude>18.220833</latitude>
+        <longitude>-66.590149</longitude>
+        <name-en>Puerto Rico</name-en>
+        <name-ar>بويرتو ريكو</name-ar>
+    </country>
+    <country code="PS">
+        <latitude>31.952162</latitude>
+        <longitude>35.233154</longitude>
+        <name-en>Palestinian Territories</name-en>
+        <name-ar>الاراضي الفلسطينية</name-ar>
+    </country>
+    <country code="PT">
+        <latitude>39.399872</latitude>
+        <longitude>-8.224454</longitude>
+        <name-en>Portugal</name-en>
+        <name-ar>البرتغال</name-ar>
+    </country>
+    <country code="PW">
+        <latitude>7.51498</latitude>
+        <longitude>134.58252</longitude>
+        <name-en>Palau</name-en>
+        <name-ar>بالاو</name-ar>
+    </country>
+    <country code="PY">
+        <latitude>-23.442503</latitude>
+        <longitude>-58.443832</longitude>
+        <name-en>Paraguay</name-en>
+        <name-ar>باراغواي</name-ar>
+    </country>
+    <country code="QA">
+        <latitude>25.354826</latitude>
+        <longitude>51.183884</longitude>
+        <name-en>Qatar</name-en>
+        <name-ar>قطر</name-ar>
+    </country>
+    <country code="RE">
+        <latitude>-21.115141</latitude>
+        <longitude>55.536384</longitude>
+        <name-en>Réunion</name-en>
+        <name-ar>ريونيون</name-ar>
+    </country>
+    <country code="RO">
+        <latitude>45.943161</latitude>
+        <longitude>24.96676</longitude>
+        <name-en>Romania</name-en>
+        <name-ar>رومانيا</name-ar>
+    </country>
+    <country code="RS">
+        <latitude>44.016521</latitude>
+        <longitude>21.005859</longitude>
+        <name-en>Serbia</name-en>
+        <name-ar>صربيا</name-ar>
+    </country>
+    <country code="RU">
+        <latitude>61.52401</latitude>
+        <longitude>105.318756</longitude>
+        <name-en>Russia</name-en>
+        <name-ar>روسيا</name-ar>
+    </country>
+    <country code="RW">
+        <latitude>-1.940278</latitude>
+        <longitude>29.873888</longitude>
+        <name-en>Rwanda</name-en>
+        <name-ar>رواندا</name-ar>
+    </country>
+    <country code="SA">
+        <latitude>23.885942</latitude>
+        <longitude>45.079162</longitude>
+        <name-en>Saudi Arabia</name-en>
+        <name-ar>المملكة العربية السعودية</name-ar>
+    </country>
+    <country code="SB">
+        <latitude>-9.64571</latitude>
+        <longitude>160.156194</longitude>
+        <name-en>Solomon Islands</name-en>
+        <name-ar>جزر سليمان</name-ar>
+    </country>
+    <country code="SC">
+        <latitude>-4.679574</latitude>
+        <longitude>55.491977</longitude>
+        <name-en>Seychelles</name-en>
+        <name-ar>سيشيل</name-ar>
+    </country>
+    <country code="SD">
+        <latitude>12.862807</latitude>
+        <longitude>30.217636</longitude>
+        <name-en>Sudan</name-en>
+        <name-ar>سودان</name-ar>
+    </country>
+    <country code="SE">
+        <latitude>60.128161</latitude>
+        <longitude>18.643501</longitude>
+        <name-en>Sweden</name-en>
+        <name-ar>السويد</name-ar>
+    </country>
+    <country code="SG">
+        <latitude>1.352083</latitude>
+        <longitude>103.819836</longitude>
+        <name-en>Singapore</name-en>
+        <name-ar>سنغافورة</name-ar>
+    </country>
+    <country code="SH">
+        <latitude>-24.143474</latitude>
+        <longitude>-10.030696</longitude>
+        <name-en>Saint Helena</name-en>
+        <name-ar>سانت هيلينا</name-ar>
+    </country>
+    <country code="SI">
+        <latitude>46.151241</latitude>
+        <longitude>14.995463</longitude>
+        <name-en>Slovenia</name-en>
+        <name-ar>سلوفينيا</name-ar>
+    </country>
+    <country code="SJ">
+        <latitude>77.553604</latitude>
+        <longitude>23.670272</longitude>
+        <name-en>Svalbard and Jan Mayen</name-en>
+        <name-ar>سفالبارد وجان مايان</name-ar>
+    </country>
+    <country code="SK">
+        <latitude>48.669026</latitude>
+        <longitude>19.699024</longitude>
+        <name-en>Slovakia</name-en>
+        <name-ar>سلوفاكيا</name-ar>
+    </country>
+    <country code="SL">
+        <latitude>8.460555</latitude>
+        <longitude>-11.779889</longitude>
+        <name-en>Sierra Leone</name-en>
+        <name-ar>سيرا ليون</name-ar>
+    </country>
+    <country code="SM">
+        <latitude>43.94236</latitude>
+        <longitude>12.457777</longitude>
+        <name-en>San Marino</name-en>
+        <name-ar>سان مارينو</name-ar>
+    </country>
+    <country code="SN">
+        <latitude>14.497401</latitude>
+        <longitude>-14.452362</longitude>
+        <name-en>Senegal</name-en>
+        <name-ar>السنغال</name-ar>
+    </country>
+    <country code="SO">
+        <latitude>5.152149</latitude>
+        <longitude>46.199616</longitude>
+        <name-en>Somalia</name-en>
+        <name-ar>الصومال</name-ar>
+    </country>
+    <country code="SR">
+        <latitude>3.919305</latitude>
+        <longitude>-56.027783</longitude>
+        <name-en>Suriname</name-en>
+        <name-ar>سورينام</name-ar>
+    </country>
+    <country code="ST">
+        <latitude>0.18636</latitude>
+        <longitude>6.613081</longitude>
+        <name-en>São Tomé and Príncipe</name-en>
+        <name-ar>ساو تومي وبرينسيبي</name-ar>
+    </country>
+    <country code="SV">
+        <latitude>13.794185</latitude>
+        <longitude>-88.89653</longitude>
+        <name-en>El Salvador</name-en>
+        <name-ar>السلفادور</name-ar>
+    </country>
+    <country code="SY">
+        <latitude>34.802075</latitude>
+        <longitude>38.996815</longitude>
+        <name-en>Syria</name-en>
+        <name-ar>سوريا</name-ar>
+    </country>
+    <country code="SZ">
+        <latitude>-26.522503</latitude>
+        <longitude>31.465866</longitude>
+        <name-en>Swaziland</name-en>
+        <name-ar>سوازيلاند</name-ar>
+    </country>
+    <country code="TC">
+        <latitude>21.694025</latitude>
+        <longitude>-71.797928</longitude>
+        <name-en>Turks and Caicos Islands</name-en>
+        <name-ar>جزر تركس وكايكوس</name-ar>
+    </country>
+    <country code="TD">
+        <latitude>15.454166</latitude>
+        <longitude>18.732207</longitude>
+        <name-en>Chad</name-en>
+        <name-ar>تشاد</name-ar>
+    </country>
+    <country code="TF">
+        <latitude>-49.280366</latitude>
+        <longitude>69.348557</longitude>
+        <name-en>French Southern Territories</name-en>
+        <name-ar>الاقاليم الجنوبية الفرنسية</name-ar>
+    </country>
+    <country code="TG">
+        <latitude>8.619543</latitude>
+        <longitude>0.824782</longitude>
+        <name-en>Togo</name-en>
+        <name-ar>توغو</name-ar>
+    </country>
+    <country code="TH">
+        <latitude>15.870032</latitude>
+        <longitude>100.992541</longitude>
+        <name-en>Thailand</name-en>
+        <name-ar>تايلاند</name-ar>
+    </country>
+    <country code="TJ">
+        <latitude>38.861034</latitude>
+        <longitude>71.276093</longitude>
+        <name-en>Tajikistan</name-en>
+        <name-ar>طاجيكستان</name-ar>
+    </country>
+    <country code="TK">
+        <latitude>-8.967363</latitude>
+        <longitude>-171.855881</longitude>
+        <name-en>Tokelau</name-en>
+        <name-ar>توكيلاو</name-ar>
+    </country>
+    <country code="TL">
+        <latitude>-8.874217</latitude>
+        <longitude>125.727539</longitude>
+        <name-en>Timor-Leste</name-en>
+        <name-ar>تيمور ليشتي</name-ar>
+    </country>
+    <country code="TM">
+        <latitude>38.969719</latitude>
+        <longitude>59.556278</longitude>
+        <name-en>Turkmenistan</name-en>
+        <name-ar>تركمانستان</name-ar>
+    </country>
+    <country code="TN">
+        <latitude>33.886917</latitude>
+        <longitude>9.537499</longitude>
+        <name-en>Tunisia</name-en>
+        <name-ar>تونس</name-ar>
+    </country>
+    <country code="TO">
+        <latitude>-21.178986</latitude>
+        <longitude>-175.198242</longitude>
+        <name-en>Tonga</name-en>
+        <name-ar>تونغا</name-ar>
+    </country>
+    <country code="TR">
+        <latitude>38.963745</latitude>
+        <longitude>35.243322</longitude>
+        <name-en>Turkey</name-en>
+        <name-ar>ديك رومي</name-ar>
+    </country>
+    <country code="TT">
+        <latitude>10.691803</latitude>
+        <longitude>-61.222503</longitude>
+        <name-en>Trinidad and Tobago</name-en>
+        <name-ar>ترينداد وتوباغو</name-ar>
+    </country>
+    <country code="TV">
+        <latitude>-7.109535</latitude>
+        <longitude>177.64933</longitude>
+        <name-en>Tuvalu</name-en>
+        <name-ar>توفالو</name-ar>
+    </country>
+    <country code="TW">
+        <latitude>23.69781</latitude>
+        <longitude>120.960515</longitude>
+        <name-en>Taiwan</name-en>
+        <name-ar>تايوان</name-ar>
+    </country>
+    <country code="TZ">
+        <latitude>-6.369028</latitude>
+        <longitude>34.888822</longitude>
+        <name-en>Tanzania</name-en>
+        <name-ar>تنزانيا</name-ar>
+    </country>
+    <country code="UA">
+        <latitude>48.379433</latitude>
+        <longitude>31.16558</longitude>
+        <name-en>Ukraine</name-en>
+        <name-ar>أوكرانيا</name-ar>
+    </country>
+    <country code="UG">
+        <latitude>1.373333</latitude>
+        <longitude>32.290275</longitude>
+        <name-en>Uganda</name-en>
+        <name-ar>أوغندا</name-ar>
+    </country>
+    <country code="US">
+        <latitude>37.09024</latitude>
+        <longitude>-95.712891</longitude>
+        <name-en>United States</name-en>
+        <name-ar>الولايات المتحدة</name-ar>
+    </country>
+    <country code="UY">
+        <latitude>-32.522779</latitude>
+        <longitude>-55.765835</longitude>
+        <name-en>Uruguay</name-en>
+        <name-ar>أوروغواي</name-ar>
+    </country>
+    <country code="UZ">
+        <latitude>41.377491</latitude>
+        <longitude>64.585262</longitude>
+        <name-en>Uzbekistan</name-en>
+        <name-ar>أوزبكستان</name-ar>
+    </country>
+    <country code="VA">
+        <latitude>41.902916</latitude>
+        <longitude>12.453389</longitude>
+        <name-en>Vatican City</name-en>
+        <name-ar>مدينة الفاتيكان</name-ar>
+    </country>
+    <country code="VC">
+        <latitude>12.984305</latitude>
+        <longitude>-61.287228</longitude>
+        <name-en>Saint Vincent and the Grenadines</name-en>
+        <name-ar>سانت فنسنت وجزر غرينادين</name-ar>
+    </country>
+    <country code="VE">
+        <latitude>6.42375</latitude>
+        <longitude>-66.58973</longitude>
+        <name-en>Venezuela</name-en>
+        <name-ar>فنزويلا</name-ar>
+    </country>
+    <country code="VG">
+        <latitude>18.420695</latitude>
+        <longitude>-64.639968</longitude>
+        <name-en>British Virgin Islands</name-en>
+        <name-ar>جزر فيرجن البريطانية</name-ar>
+    </country>
+    <country code="VI">
+        <latitude>18.335765</latitude>
+        <longitude>-64.896335</longitude>
+        <name-en>U.S. Virgin Islands</name-en>
+        <name-ar>جزر فيرجن الأمريكية</name-ar>
+    </country>
+    <country code="VN">
+        <latitude>14.058324</latitude>
+        <longitude>108.277199</longitude>
+        <name-en>Vietnam</name-en>
+        <name-ar>فيتنام</name-ar>
+    </country>
+    <country code="VU">
+        <latitude>-15.376706</latitude>
+        <longitude>166.959158</longitude>
+        <name-en>Vanuatu</name-en>
+        <name-ar>فانواتو</name-ar>
+    </country>
+    <country code="WF">
+        <latitude>-13.768752</latitude>
+        <longitude>-177.156097</longitude>
+        <name-en>Wallis and Futuna</name-en>
+        <name-ar>واليس وفوتونا</name-ar>
+    </country>
+    <country code="WS">
+        <latitude>-13.759029</latitude>
+        <longitude>-172.104629</longitude>
+        <name-en>Samoa</name-en>
+        <name-ar>ساموا</name-ar>
+    </country>
+    <country code="XK">
+        <latitude>42.602636</latitude>
+        <longitude>20.902977</longitude>
+        <name-en>Kosovo</name-en>
+        <name-ar>كوسوفو</name-ar>
+    </country>
+    <country code="YE">
+        <latitude>15.552727</latitude>
+        <longitude>48.516388</longitude>
+        <name-en>Yemen</name-en>
+        <name-ar>يمني</name-ar>
+    </country>
+    <country code="YT">
+        <latitude>-12.8275</latitude>
+        <longitude>45.166244</longitude>
+        <name-en>Mayotte</name-en>
+        <name-ar>مايوت</name-ar>
+    </country>
+    <country code="ZA">
+        <latitude>-30.559482</latitude>
+        <longitude>22.937506</longitude>
+        <name-en>South Africa</name-en>
+        <name-ar>جنوب أفريقيا</name-ar>
+    </country>
+    <country code="ZM">
+        <latitude>-13.133897</latitude>
+        <longitude>27.849332</longitude>
+        <name-en>Zambia</name-en>
+        <name-ar>زامبيا</name-ar>
+    </country>
+    <country code="ZW">
+        <latitude>-19.015438</latitude>
+        <longitude>29.154857</longitude>
+        <name-en>Zimbabwe</name-en>
+        <name-ar>زيمبابوي</name-ar>
+    </country>
+</fixed-locations>
