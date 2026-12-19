@@ -4,10 +4,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.os.Build
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.os.VibratorManager
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -70,19 +66,6 @@ import com.waqfdev.hisn_almuslim.data.UserSettings
 import com.waqfdev.hisn_almuslim.ui.theme.toFontFamily
 import kotlinx.coroutines.launch
 
-private fun vibrate(context: Context, milliseconds: Long) {
-    val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)
-            ?.defaultVibrator
-    } else {
-        @Suppress("DEPRECATION")
-        context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-    }
-    vibrator?.vibrate(
-        VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE)
-    )
-}
-
 private fun shareText(context: Context, text: String) {
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
@@ -108,6 +91,7 @@ fun ReaderScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    val haptics = rememberAppHaptics(settings)
     val view = LocalView.current
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -127,8 +111,11 @@ fun ReaderScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
+    Box(modifier = Modifier.fillMaxSize()) {
+        BlurredBackdrop(settings)
+        Scaffold(
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
+            topBar = {
             Column {
                 TopAppBar(
                     title = {
@@ -186,7 +173,13 @@ fun ReaderScreen(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface
+                        containerColor = MaterialTheme.colorScheme.surface.copy(
+                            alpha = if (settings.blurEnabled && nativeBlurSupported) {
+                                0.72f
+                            } else {
+                                1f
+                            }
+                        )
                     )
                 )
                 if (category.items.isNotEmpty()) {
@@ -217,7 +210,7 @@ fun ReaderScreen(
                             val newLeft = left - 1
                             remaining[index] = newLeft
                             if (newLeft == 0) {
-                                if (settings.vibration) vibrate(context, 120)
+                                haptics.completion()
                                 // Auto-advance to the next unfinished item.
                                 val next = (index + 1 until category.items.size)
                                     .firstOrNull { (remaining[it] ?: category.items[it].count) > 0 }
@@ -226,8 +219,8 @@ fun ReaderScreen(
                                         listState.animateScrollToItem(next)
                                     }
                                 }
-                            } else if (settings.vibration) {
-                                vibrate(context, 25)
+                            } else {
+                                haptics.counterTap()
                             }
                         }
                     },
@@ -242,6 +235,7 @@ fun ReaderScreen(
                     }
                 )
             }
+        }
         }
     }
 }

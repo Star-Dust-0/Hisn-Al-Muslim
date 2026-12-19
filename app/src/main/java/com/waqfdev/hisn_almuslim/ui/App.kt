@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -86,6 +87,8 @@ fun HisnApp(openCategoryId: String? = null) {
         return
     }
 
+    val haptics = rememberAppHaptics(settings)
+
     val currentCategory = openCategory
     if (currentCategory != null) {
         ReaderScreen(
@@ -93,6 +96,7 @@ fun HisnApp(openCategoryId: String? = null) {
             settings = settings,
             isBookmarked = currentCategory.id in bookmarks,
             onToggleBookmark = {
+                haptics.uiTap()
                 scope.launch { preferences.toggleBookmark(currentCategory.id) }
             },
             onTextSizeChange = { size ->
@@ -108,33 +112,45 @@ fun HisnApp(openCategoryId: String? = null) {
         scope.launch { preferences.markRecent(category.id) }
     }
 
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                Tab.entries.forEach { tab ->
-                    NavigationBarItem(
-                        selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
+    Box(modifier = Modifier.fillMaxSize()) {
+        BlurredBackdrop(settings)
+        Scaffold(
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
+            bottomBar = {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface.copy(
+                        alpha = if (settings.blurEnabled && nativeBlurSupported) 0.72f else 1f
+                    )
+                ) {
+                    Tab.entries.forEach { tab ->
+                        NavigationBarItem(
+                            selected = selectedTab == tab,
+                            onClick = {
+                                if (selectedTab != tab) haptics.uiTap()
+                                selectedTab = tab
+                            },
                         icon = {
                             Icon(
                                 tab.icon,
                                 contentDescription = stringResource(tab.labelRes)
                             )
                         },
-                        label = { Text(stringResource(tab.labelRes)) }
-                    )
+                            label = { Text(stringResource(tab.labelRes)) }
+                        )
+                    }
                 }
             }
-        }
-    ) { padding ->
+        ) { padding ->
         val contentModifier = Modifier.padding(padding)
         when (selectedTab) {
             Tab.AZKAR -> HomeScreen(
                 categories = loadedCategories,
                 bookmarks = bookmarks,
                 recents = recents,
+                settings = settings,
                 onOpenCategory = { open(it) },
                 onToggleBookmark = { id ->
+                    haptics.uiTap()
                     scope.launch { preferences.toggleBookmark(id) }
                 },
                 modifier = contentModifier
@@ -142,8 +158,10 @@ fun HisnApp(openCategoryId: String? = null) {
             Tab.FAVORITES -> FavoritesScreen(
                 categories = loadedCategories,
                 bookmarks = bookmarks,
+                settings = settings,
                 onOpenCategory = { open(it) },
                 onToggleBookmark = { id ->
+                    haptics.uiTap()
                     scope.launch { preferences.toggleBookmark(id) }
                 },
                 modifier = contentModifier
@@ -163,7 +181,28 @@ fun HisnApp(openCategoryId: String? = null) {
                 onKeepScreenOnChange = {
                     scope.launch { preferences.setKeepScreenOn(it) }
                 },
-                onVibrationChange = { scope.launch { preferences.setVibration(it) } },
+                onAccentPaletteChange = {
+                    haptics.uiTap()
+                    scope.launch { preferences.setAccentPalette(it) }
+                },
+                onHapticsEnabledChange = {
+                    scope.launch { preferences.setHapticsEnabled(it) }
+                },
+                onHapticsCounterChange = {
+                    scope.launch { preferences.setHapticsCounter(it) }
+                },
+                onHapticsCompletionChange = {
+                    scope.launch { preferences.setHapticsCompletion(it) }
+                },
+                onHapticsUiChange = {
+                    scope.launch { preferences.setHapticsUi(it) }
+                },
+                onBlurEnabledChange = {
+                    scope.launch { preferences.setBlurEnabled(it) }
+                },
+                onBlurRadiusChange = {
+                    scope.launch { preferences.setBlurRadius(it) }
+                },
                 onRemindersChange = {
                     scope.launch { preferences.setRemindersEnabled(it) }
                 },
@@ -177,4 +216,6 @@ fun HisnApp(openCategoryId: String? = null) {
             )
         }
     }
+    }
 }
+

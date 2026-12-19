@@ -1,11 +1,6 @@
 package com.waqfdev.hisn_almuslim.ui
 
-import android.content.Context
 import android.media.MediaPlayer
-import android.os.Build
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.os.VibratorManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -54,22 +49,10 @@ private val phrases = listOf(
     TasbeehPhrase("أَسْتَغْفِرُ الله", R.raw.great_allah_forgive_my_sin)
 )
 
-private fun vibrateShort(context: Context, milliseconds: Long) {
-    val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)
-            ?.defaultVibrator
-    } else {
-        @Suppress("DEPRECATION")
-        context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-    }
-    vibrator?.vibrate(
-        VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE)
-    )
-}
-
 @Composable
 fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val haptics = rememberAppHaptics(settings)
     var phraseIndex by remember { mutableIntStateOf(0) }
     var count by remember { mutableIntStateOf(0) }
     var total by remember { mutableIntStateOf(0) }
@@ -114,6 +97,7 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
                         FilterChip(
                             selected = phraseIndex == index,
                             onClick = {
+                                haptics.uiTap()
                                 phraseIndex = index
                                 count = 0
                             },
@@ -136,7 +120,7 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
             listOf(33, 100, 500, 1000).forEach { value ->
                 FilterChip(
                     selected = target == value,
-                    onClick = { target = value },
+                    onClick = { haptics.uiTap(); target = value },
                     label = { Text(value.toString()) }
                 )
             }
@@ -177,12 +161,12 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
                 total++
                 if (soundOn) playSound(phrases[phraseIndex].soundRes)
                 if (count >= target) {
-                    if (settings.vibration) vibrateShort(context, 200)
+                    haptics.completion()
                     count = 0
                     // Move to the next phrase, like a real tasbeeh round.
                     phraseIndex = (phraseIndex + 1) % phrases.size
-                } else if (settings.vibration) {
-                    vibrateShort(context, 20)
+                } else {
+                    haptics.counterTap()
                 }
             },
             modifier = Modifier.size(160.dp),

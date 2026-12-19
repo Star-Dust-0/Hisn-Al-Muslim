@@ -37,7 +37,8 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(initialValue = UserSettings())
             HisnAlMuslimTheme(
                 themeMode = settings.themeMode,
-                dynamicColor = settings.dynamicColor
+                dynamicColor = settings.dynamicColor,
+                accentPalette = settings.accentPalette
             ) {
                 // Arabic-first app: force RTL layout.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

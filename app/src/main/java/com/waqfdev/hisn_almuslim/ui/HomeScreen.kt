@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.waqfdev.hisn_almuslim.R
 import com.waqfdev.hisn_almuslim.data.AzkarCategory
+import com.waqfdev.hisn_almuslim.data.UserSettings
 
 /** Removes Arabic diacritics (tashkeel) so search matches titles
  *  whether or not the user types the vowel marks. */
@@ -55,10 +56,12 @@ fun HomeScreen(
     categories: List<AzkarCategory>,
     bookmarks: Set<String>,
     recents: List<String>,
+    settings: UserSettings,
     onOpenCategory: (AzkarCategory) -> Unit,
     onToggleBookmark: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptics = rememberAppHaptics(settings)
     var query by remember { mutableStateOf("") }
     val filtered = remember(categories, query) {
         if (query.isBlank()) categories
@@ -116,7 +119,7 @@ fun HomeScreen(
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(recentCategories, key = { it.id }) { category ->
                         AssistChip(
-                            onClick = { onOpenCategory(category) },
+                            onClick = { haptics.uiTap(); onOpenCategory(category) },
                             label = {
                                 Text(
                                     text = category.title,
@@ -151,7 +154,7 @@ fun HomeScreen(
             CategoryCard(
                 category = category,
                 isBookmarked = category.id in bookmarks,
-                onClick = { onOpenCategory(category) },
+                onClick = { haptics.uiTap(); onOpenCategory(category) },
                 onToggleBookmark = { onToggleBookmark(category.id) }
             )
         }
@@ -162,10 +165,12 @@ fun HomeScreen(
 fun FavoritesScreen(
     categories: List<AzkarCategory>,
     bookmarks: Set<String>,
+    settings: UserSettings,
     onOpenCategory: (AzkarCategory) -> Unit,
     onToggleBookmark: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptics = rememberAppHaptics(settings)
     val favorites = remember(categories, bookmarks) {
         categories.filter { it.id in bookmarks }
     }
@@ -196,7 +201,7 @@ fun FavoritesScreen(
             CategoryCard(
                 category = category,
                 isBookmarked = true,
-                onClick = { onOpenCategory(category) },
+                onClick = { haptics.uiTap(); onOpenCategory(category) },
                 onToggleBookmark = { onToggleBookmark(category.id) }
             )
         }

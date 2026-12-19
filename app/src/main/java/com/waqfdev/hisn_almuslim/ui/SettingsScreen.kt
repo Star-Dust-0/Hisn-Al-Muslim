@@ -6,7 +6,12 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,11 +19,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -27,16 +38,21 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.waqfdev.hisn_almuslim.R
+import com.waqfdev.hisn_almuslim.data.AccentPalette
 import com.waqfdev.hisn_almuslim.data.AzkarFont
 import com.waqfdev.hisn_almuslim.data.ThemeMode
 import com.waqfdev.hisn_almuslim.data.UserSettings
 import com.waqfdev.hisn_almuslim.notifications.ReminderScheduler
+import com.waqfdev.hisn_almuslim.ui.theme.seedColor
 import com.waqfdev.hisn_almuslim.ui.theme.toFontFamily
 import java.util.Locale
 
@@ -51,7 +67,13 @@ fun SettingsScreen(
     onFontChange: (AzkarFont) -> Unit,
     onTextSizeChange: (Float) -> Unit,
     onKeepScreenOnChange: (Boolean) -> Unit,
-    onVibrationChange: (Boolean) -> Unit,
+    onAccentPaletteChange: (AccentPalette) -> Unit,
+    onHapticsEnabledChange: (Boolean) -> Unit,
+    onHapticsCounterChange: (Boolean) -> Unit,
+    onHapticsCompletionChange: (Boolean) -> Unit,
+    onHapticsUiChange: (Boolean) -> Unit,
+    onBlurEnabledChange: (Boolean) -> Unit,
+    onBlurRadiusChange: (Float) -> Unit,
     onRemindersChange: (Boolean) -> Unit,
     onMorningMinutesChange: (Int) -> Unit,
     onEveningMinutesChange: (Int) -> Unit,
@@ -134,6 +156,77 @@ fun SettingsScreen(
                 checked = settings.dynamicColor,
                 onCheckedChange = onDynamicColorChange
             )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = stringResource(R.string.settings_accent_color),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = stringResource(R.string.settings_accent_color_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(10.dp))
+            AccentPalettePicker(
+                selected = settings.accentPalette,
+                // Dimmed while dynamic color wins; tapping a color still
+                // works and turns dynamic color off (see UserPreferences).
+                dimmed = settings.dynamicColor,
+                onSelect = onAccentPaletteChange
+            )
+            Spacer(Modifier.height(12.dp))
+            SwitchRow(
+                title = stringResource(R.string.settings_blur),
+                subtitle = stringResource(
+                    if (nativeBlurSupported) R.string.settings_blur_desc
+                    else R.string.settings_blur_unsupported
+                ),
+                checked = settings.blurEnabled && nativeBlurSupported,
+                enabled = nativeBlurSupported,
+                onCheckedChange = onBlurEnabledChange
+            )
+            if (settings.blurEnabled && nativeBlurSupported) {
+                Text(
+                    text = "${stringResource(R.string.settings_blur_intensity)}: " +
+                        settings.blurRadiusDp.toInt().toString(),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Slider(
+                    value = settings.blurRadiusDp,
+                    onValueChange = onBlurRadiusChange,
+                    valueRange = 4f..32f,
+                    steps = 13
+                )
+            }
+        }
+
+        SettingsSection(title = stringResource(R.string.settings_haptics)) {
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_master),
+                checked = settings.hapticsEnabled,
+                onCheckedChange = onHapticsEnabledChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_counter),
+                subtitle = stringResource(R.string.settings_haptics_counter_desc),
+                checked = settings.hapticsCounter,
+                enabled = settings.hapticsEnabled,
+                onCheckedChange = onHapticsCounterChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_completion),
+                subtitle = stringResource(R.string.settings_haptics_completion_desc),
+                checked = settings.hapticsCompletion,
+                enabled = settings.hapticsEnabled,
+                onCheckedChange = onHapticsCompletionChange
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_haptics_ui),
+                subtitle = stringResource(R.string.settings_haptics_ui_desc),
+                checked = settings.hapticsUi,
+                enabled = settings.hapticsEnabled,
+                onCheckedChange = onHapticsUiChange
+            )
         }
 
         SettingsSection(title = stringResource(R.string.settings_reading)) {
@@ -179,11 +272,6 @@ fun SettingsScreen(
                 title = stringResource(R.string.settings_keep_screen_on),
                 checked = settings.keepScreenOn,
                 onCheckedChange = onKeepScreenOnChange
-            )
-            SwitchRow(
-                title = stringResource(R.string.settings_vibration),
-                checked = settings.vibration,
-                onCheckedChange = onVibrationChange
             )
         }
 
@@ -276,12 +364,14 @@ private fun SwitchRow(
     title: String,
     subtitle: String? = null,
     checked: Boolean,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = 4.dp)
+            .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -294,6 +384,60 @@ private fun SwitchRow(
                 )
             }
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AccentPalettePicker(
+    selected: AccentPalette,
+    dimmed: Boolean,
+    onSelect: (AccentPalette) -> Unit
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.alpha(if (dimmed) 0.45f else 1f)
+    ) {
+        AccentPalette.entries.forEach { palette ->
+            val isSelected = palette == selected
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(palette.seedColor())
+                        .then(
+                            if (isSelected) {
+                                Modifier.border(
+                                    width = 3.dp,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    shape = CircleShape
+                                )
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .clickable { onSelect(palette) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (isSelected) {
+                        Icon(
+                            Icons.Filled.Check,
+                            contentDescription = palette.displayName,
+                            tint = Color.White
+                        )
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = palette.displayName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (isSelected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
