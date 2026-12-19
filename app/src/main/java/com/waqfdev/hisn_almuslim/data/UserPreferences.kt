@@ -64,7 +64,7 @@ data class UserSettings(
     val showHarakat: Boolean = true,
     val footnoteSizeSp: Float = 15f,
     val lineSpacing: Float = 1.9f,
-    val textAlign: AzkarTextAlign = AzkarTextAlign.START,
+    val textAlign: AzkarTextAlign = AzkarTextAlign.JUSTIFY,
     val showCounter: Boolean = true,
     val counterStyle: CounterStyle = CounterStyle.CIRCULAR,
     val showRemainingCount: Boolean = true,
@@ -152,7 +152,7 @@ class UserPreferences(private val context: Context) {
             lineSpacing = (prefs[Keys.LINE_SPACING] ?: 1.9f).coerceIn(1.2f, 2.2f),
             textAlign = prefs[Keys.TEXT_ALIGN]
                 ?.let { runCatching { AzkarTextAlign.valueOf(it) }.getOrNull() }
-                ?: AzkarTextAlign.START,
+                ?: AzkarTextAlign.JUSTIFY,
             showCounter = prefs[Keys.SHOW_COUNTER] ?: true,
             counterStyle = prefs[Keys.COUNTER_STYLE]
                 ?.let { runCatching { CounterStyle.valueOf(it) }.getOrNull() }

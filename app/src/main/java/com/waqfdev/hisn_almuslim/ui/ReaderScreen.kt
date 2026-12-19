@@ -12,7 +12,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,25 +19,29 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.TextDecrease
 import androidx.compose.material.icons.filled.TextIncrease
+import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -50,7 +53,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -93,10 +97,18 @@ private fun shareItemText(item: AzkarItem, settings: UserSettings): String =
         if (settings.shareIncludeFootnote && item.footnote.isNotBlank()) {
             appendLine()
             appendLine()
-            append(displayText(item.footnote, settings))
+            append(displayFootnote(item.footnote, settings))
         }
     }
 
+/**
+ * Reader: one azkar item per full-screen page in a [HorizontalPager]
+ * (horizontal paging, not a vertical list), a Material 3 progress bar
+ * under the top bar, and a prominent filled Material "tap to count"
+ * button fixed at the bottom. In RTL the pager lays pages out
+ * right-to-left automatically: page 0 is shown first, swiping moves
+ * to item+1, and animateScrollToPage uses logical indices.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReaderScreen(
@@ -109,23 +121,113 @@ fun ReaderScreen(
     onNextCategory: (() -> Unit)? = null,
     onPreviousCategory: (() -> Unit)? = null
 ) {
+    // Fresh pager + counts for every category (auto-next swaps category
+    // in place, so state must not leak across categories).
+    key(category.id) {
+        ReaderPager(
+            category = category,
+            settings = settings,
+            isBookmarked = isBookmarked,
+            onToggleBookmark = onToggleBookmark,
+            onTextSizeChange = onTextSizeChange,
+            onBack = onBack,
+            onNextCategory = onNextCategory,
+            onPreviousCategory = onPreviousCategory
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReaderPager(
+    category: AzkarCategory,
+    settings: UserSettings,
+    isBookmarked: Boolean,
+    onToggleBookmark: () -> Unit,
+    onTextSizeChange: (Float) -> Unit,
+    onBack: () -> Unit,
+    onNextCategory: (() -> Unit)?,
+    onPreviousCategory: (() -> Unit)?
+) {
     val context = LocalContext.current
     val haptics = rememberAppHaptics(settings)
     val view = LocalView.current
-    val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     // Remaining taps per item index; absent = not started yet.
-    val remaining = remember(category.id) { mutableStateMapOf<Int, Int>() }
-    val completedCount = category.items.indices.count { (remaining[it] ?: -1) == 0 }
+    val remaining = remember { mutableStateMapOf<Int, Int>() }
+    val pageCount = category.items.size
+    val pagerState = rememberPagerState(initialPage = 0) { pageCount }
+    val currentPage = pagerState.currentPage.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
+    val currentItem = category.items.getOrNull(currentPage)
+
+    fun remainingOf(index: Int): Int =
+        remaining[index] ?: category.items[index].count
+
+    // Overall progress: count-based (taps done / total taps) while the
+    // counter is shown; page-based when the counter is hidden.
+    val totalTaps = category.items.sumOf { it.count }
+    val doneTaps = category.items.indices.sumOf {
+        (category.items[it].count - remainingOf(it)).coerceAtLeast(0)
+    }
+    val overallProgress = when {
+        pageCount == 0 -> 0f
+        settings.showCounter && totalTaps > 0 -> doneTaps.toFloat() / totalTaps
+        else -> (currentPage + 1).toFloat() / pageCount
+    }
+
+    fun goToPage(index: Int) {
+        if (index in 0 until pageCount) {
+            scope.launch { pagerState.animateScrollToPage(index) }
+        }
+    }
+
+    fun countTap(index: Int) {
+        if (!settings.showCounter) return
+        val left = remainingOf(index)
+        if (left <= 0) return
+        val newLeft = left - 1
+        remaining[index] = newLeft
+        if (newLeft > 0) {
+            haptics.counterTap()
+            return
+        }
+        haptics.completion()
+        val allDone = category.items.indices.all { remainingOf(it) == 0 }
+        if (allDone) {
+            if (settings.autoNext && onNextCategory != null) {
+                // Whole category finished: advance after a short pause
+                // so the completed state is visible first.
+                scope.launch {
+                    delay(700)
+                    onNextCategory.invoke()
+                }
+            }
+        } else {
+            // Auto-advance to the next unfinished page (wrapping around
+            // if the user finished a later page first).
+            val next = ((index + 1) until pageCount).firstOrNull { remainingOf(it) > 0 }
+                ?: (0 until index).firstOrNull { remainingOf(it) > 0 }
+            if (next != null) {
+                scope.launch {
+                    delay(400)
+                    pagerState.animateScrollToPage(next)
+                }
+            }
+        }
+    }
 
     BackHandler(onBack = onBack)
 
-    // Volume buttons turn pages (next/previous category) while the
-    // reader is open and the setting is on; consumed only then.
-    DisposableEffect(settings.volumeButtons, onNextCategory, onPreviousCategory) {
+    // Volume buttons turn pager pages while the reader is open and the
+    // setting is on; consumed only then.
+    DisposableEffect(settings.volumeButtons, pageCount) {
         if (settings.volumeButtons) {
             ReaderVolumeKeys.register { next ->
-                if (next) onNextCategory?.invoke() else onPreviousCategory?.invoke()
+                val target = if (next) pagerState.currentPage + 1
+                else pagerState.currentPage - 1
+                if (target in 0 until pageCount) {
+                    scope.launch { pagerState.animateScrollToPage(target) }
+                }
                 true
             }
         }
@@ -147,202 +249,169 @@ fun ReaderScreen(
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             topBar = {
-            Column {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = displayText(category.title, settings),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.back)
+                Column {
+                    TopAppBar(
+                        title = {
+                            Text(
+                                text = displayText(category.title, settings),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.titleLarge
                             )
-                        }
-                    },
-                    actions = {
-                        IconButton(onClick = {
-                            onTextSizeChange((settings.textSizeSp - 2f).coerceAtLeast(16f))
-                        }) {
-                            Icon(Icons.Filled.TextDecrease, contentDescription = null)
-                        }
-                        IconButton(onClick = {
-                            onTextSizeChange((settings.textSizeSp + 2f).coerceAtMost(40f))
-                        }) {
-                            Icon(Icons.Filled.TextIncrease, contentDescription = null)
-                        }
-                        IconButton(onClick = onToggleBookmark) {
-                            Icon(
-                                imageVector = if (isBookmarked) Icons.Filled.Bookmark
-                                else Icons.Outlined.BookmarkBorder,
-                                contentDescription = stringResource(R.string.bookmark)
-                            )
-                        }
-                        IconButton(onClick = {
-                            val full = buildString {
-                                appendLine(displayText(category.title, settings))
-                                appendLine()
-                                category.items.forEach { item ->
-                                    appendLine(displayText(item.text, settings))
-                                    if (settings.shareIncludeFootnote &&
-                                        item.footnote.isNotBlank()
-                                    ) {
-                                        appendLine(displayText(item.footnote, settings))
-                                    }
+                        },
+                        navigationIcon = {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(R.string.back)
+                                )
+                            }
+                        },
+                        actions = {
+                            IconButton(onClick = {
+                                onTextSizeChange(
+                                    (settings.textSizeSp - 2f).coerceAtLeast(16f)
+                                )
+                            }) {
+                                Icon(Icons.Filled.TextDecrease, contentDescription = null)
+                            }
+                            IconButton(onClick = {
+                                onTextSizeChange(
+                                    (settings.textSizeSp + 2f).coerceAtMost(40f)
+                                )
+                            }) {
+                                Icon(Icons.Filled.TextIncrease, contentDescription = null)
+                            }
+                            IconButton(onClick = onToggleBookmark) {
+                                Icon(
+                                    imageVector = if (isBookmarked) Icons.Filled.Bookmark
+                                    else Icons.Outlined.BookmarkBorder,
+                                    contentDescription = stringResource(R.string.bookmark)
+                                )
+                            }
+                            IconButton(onClick = {
+                                val full = buildString {
+                                    appendLine(displayText(category.title, settings))
                                     appendLine()
-                                }
-                            }
-                            shareText(context, full)
-                        }) {
-                            Icon(
-                                Icons.Filled.Share,
-                                contentDescription = stringResource(R.string.share)
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface.copy(
-                            alpha = if (settings.blurEnabled && nativeBlurSupported) {
-                                0.72f
-                            } else {
-                                1f
-                            }
-                        )
-                    )
-                )
-                if (category.items.isNotEmpty()) {
-                    LinearProgressIndicator(
-                        progress = { completedCount.toFloat() / category.items.size },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        },
-        bottomBar = {
-            if (settings.showNavigationButtons) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    OutlinedButton(
-                        onClick = { onPreviousCategory?.invoke() },
-                        enabled = onPreviousCategory != null
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null
-                        )
-                        Spacer(Modifier.size(6.dp))
-                        Text(stringResource(R.string.previous_category))
-                    }
-                    Button(
-                        onClick = { onNextCategory?.invoke() },
-                        enabled = onNextCategory != null
-                    ) {
-                        Text(stringResource(R.string.next_category))
-                        Spacer(Modifier.size(6.dp))
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null
-                        )
-                    }
-                }
-            }
-        }
-    ) { padding ->
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            itemsIndexed(category.items) { index, item ->
-                val left = remaining[index] ?: item.count
-                AzkarItemCard(
-                    item = item,
-                    remaining = left,
-                    settings = settings,
-                    onTap = {
-                        if (settings.showCounter && left > 0) {
-                            val newLeft = left - 1
-                            remaining[index] = newLeft
-                            if (newLeft == 0) {
-                                haptics.completion()
-                                val allDone = category.items.indices.all {
-                                    (remaining[it] ?: category.items[it].count) == 0
-                                }
-                                if (allDone && settings.autoNext &&
-                                    onNextCategory != null
-                                ) {
-                                    // Whole category finished: advance to
-                                    // the next category after a short pause.
-                                    scope.launch {
-                                        delay(700)
-                                        onNextCategory.invoke()
+                                    category.items.forEach { item ->
+                                        appendLine(displayText(item.text, settings))
+                                        if (settings.shareIncludeFootnote &&
+                                            item.footnote.isNotBlank()
+                                        ) {
+                                            appendLine(
+                                                displayFootnote(item.footnote, settings)
+                                            )
+                                        }
+                                        appendLine()
                                     }
+                                }
+                                shareText(context, full)
+                            }) {
+                                Icon(
+                                    Icons.Filled.Share,
+                                    contentDescription = stringResource(R.string.share)
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surface.copy(
+                                alpha = if (settings.blurEnabled && nativeBlurSupported) {
+                                    0.72f
                                 } else {
-                                    // Auto-advance to the next unfinished item.
-                                    val next = (index + 1 until category.items.size)
-                                        .firstOrNull {
-                                            (remaining[it]
-                                                ?: category.items[it].count) > 0
-                                        }
-                                    if (next != null) {
-                                        scope.launch {
-                                            listState.animateScrollToItem(next)
-                                        }
-                                    }
+                                    1f
                                 }
-                            } else {
-                                haptics.counterTap()
+                            )
+                        )
+                    )
+                    if (pageCount > 0) {
+                        LinearProgressIndicator(
+                            progress = { overallProgress },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = formatNumber(currentPage + 1, settings) +
+                                    " / " + formatNumber(pageCount, settings),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (settings.showCounter && totalTaps > 0) {
+                                Text(
+                                    text = formatNumber(doneTaps, settings) +
+                                        " / " + formatNumber(totalTaps, settings),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                         }
-                    },
-                    onReset = { remaining[index] = item.count },
-                    onShare = {
-                        shareText(context, shareItemText(item, settings))
-                    },
-                    onCopy = {
-                        copyText(
-                            context,
-                            shareItemText(item, settings),
-                            context.getString(R.string.copied)
-                        )
                     }
+                }
+            },
+            bottomBar = {
+                if (currentItem != null) {
+                    ReaderBottomBar(
+                        item = currentItem,
+                        remaining = remainingOf(currentPage),
+                        settings = settings,
+                        isFirstPage = currentPage == 0,
+                        isLastPage = currentPage == pageCount - 1,
+                        onCountTap = { countTap(currentPage) },
+                        onReset = { remaining[currentPage] = currentItem.count },
+                        onCopy = {
+                            copyText(
+                                context,
+                                shareItemText(currentItem, settings),
+                                context.getString(R.string.copied)
+                            )
+                        },
+                        onShare = {
+                            shareText(context, shareItemText(currentItem, settings))
+                        },
+                        onPreviousPage = { goToPage(currentPage - 1) },
+                        onNextPage = { goToPage(currentPage + 1) }
+                    )
+                }
+            }
+        ) { padding ->
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                beyondViewportPageCount = 1
+            ) { page ->
+                val item = category.items[page]
+                AzkarPage(
+                    item = item,
+                    done = settings.showCounter && remainingOf(page) == 0,
+                    settings = settings,
+                    onTap = { countTap(page) }
                 )
             }
-        }
         }
     }
 }
 
+/** One full-screen azkar page: opaque card, text top-aligned. */
 @Composable
-private fun AzkarItemCard(
+private fun AzkarPage(
     item: AzkarItem,
-    remaining: Int,
+    done: Boolean,
     settings: UserSettings,
-    onTap: () -> Unit,
-    onReset: () -> Unit,
-    onShare: () -> Unit,
-    onCopy: () -> Unit
+    onTap: () -> Unit
 ) {
-    val done = remaining == 0
-    val counted = (item.count - remaining).coerceAtLeast(0)
-    val shownNumber = if (settings.showRemainingCount) remaining else counted
-    val progress = if (item.count == 0) 1f
-        else 1f - (remaining.toFloat() / item.count)
     Card(
         modifier = Modifier
-            .fillMaxWidth()
+            .fillMaxSize()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
             .then(
                 if (settings.tapEffect) {
                     Modifier.clickable(onClick = onTap)
@@ -356,7 +425,7 @@ private fun AzkarItemCard(
                 }
             ),
         colors = CardDefaults.cardColors(
-            containerColor = if (done && settings.showCounter) {
+            containerColor = if (done) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
                 MaterialTheme.colorScheme.surfaceVariant
@@ -364,7 +433,13 @@ private fun AzkarItemCard(
         ),
         shape = MaterialTheme.shapes.extraLarge
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        // Long texts scroll vertically inside their page only.
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 28.dp)
+        ) {
             Text(
                 text = displayText(item.text, settings),
                 fontFamily = settings.font.toFontFamily(),
@@ -379,117 +454,211 @@ private fun AzkarItemCard(
                 modifier = Modifier.fillMaxWidth()
             )
             if (settings.showFootnote && item.footnote.isNotBlank()) {
+                Spacer(Modifier.height(20.dp))
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+                )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = displayText(item.footnote, settings),
+                    text = displayFootnote(item.footnote, settings),
                     fontSize = settings.footnoteSizeSp.sp,
-                    lineHeight = (settings.footnoteSizeSp * 1.6f).sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    lineHeight = (settings.footnoteSizeSp * 1.7f).sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
-            Spacer(Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (settings.showCounter) {
-                    when (settings.counterStyle) {
-                        CounterStyle.CIRCULAR -> {
-                            Box(contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator(
-                                    progress = { progress },
-                                    modifier = Modifier.size(56.dp),
-                                    strokeWidth = 5.dp,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    trackColor = MaterialTheme.colorScheme.surfaceVariant
-                                )
-                                if (done) {
-                                    Icon(
-                                        Icons.Filled.Check,
-                                        contentDescription = stringResource(
-                                            R.string.completed
-                                        ),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                } else {
-                                    Text(
-                                        text = formatNumber(shownNumber, settings),
-                                        style = MaterialTheme.typography.titleLarge,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-                        CounterStyle.LINEAR -> {
-                            Column(modifier = Modifier.weight(1f)) {
-                                LinearProgressIndicator(
-                                    progress = { progress },
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    text = if (done) {
-                                        stringResource(R.string.completed)
-                                    } else {
-                                        formatNumber(shownNumber, settings) +
-                                            " / " + formatNumber(item.count, settings)
-                                    },
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            Spacer(Modifier.size(12.dp))
-                        }
-                        CounterStyle.NUMBER -> {
+        }
+    }
+}
+
+/**
+ * Fixed bottom controls: counter display (per counter-style setting),
+ * reset/copy/share actions, optional prev/next page buttons, and the
+ * prominent Material 3 filled "tap to count" button.
+ */
+@Composable
+private fun ReaderBottomBar(
+    item: AzkarItem,
+    remaining: Int,
+    settings: UserSettings,
+    isFirstPage: Boolean,
+    isLastPage: Boolean,
+    onCountTap: () -> Unit,
+    onReset: () -> Unit,
+    onCopy: () -> Unit,
+    onShare: () -> Unit,
+    onPreviousPage: () -> Unit,
+    onNextPage: () -> Unit
+) {
+    val done = remaining == 0
+    val counted = (item.count - remaining).coerceAtLeast(0)
+    val shownNumber = if (settings.showRemainingCount) remaining else counted
+    val progress = if (item.count == 0) 1f
+    else 1f - (remaining.toFloat() / item.count)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (settings.showCounter) {
+                when (settings.counterStyle) {
+                    CounterStyle.CIRCULAR -> {
+                        Box(contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(
+                                progress = { progress },
+                                modifier = Modifier.size(52.dp),
+                                strokeWidth = 5.dp,
+                                color = MaterialTheme.colorScheme.primary,
+                                trackColor = MaterialTheme.colorScheme.surfaceVariant
+                            )
                             if (done) {
                                 Icon(
                                     Icons.Filled.Check,
-                                    contentDescription = stringResource(
-                                        R.string.completed
-                                    ),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(36.dp)
+                                    contentDescription = stringResource(R.string.completed),
+                                    tint = MaterialTheme.colorScheme.primary
                                 )
                             } else {
                                 Text(
                                     text = formatNumber(shownNumber, settings),
-                                    style = MaterialTheme.typography.headlineMedium,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
                     }
+                    CounterStyle.LINEAR -> {
+                        Column(modifier = Modifier.weight(1f)) {
+                            LinearProgressIndicator(
+                                progress = { progress },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = if (done) {
+                                    stringResource(R.string.completed)
+                                } else {
+                                    formatNumber(shownNumber, settings) +
+                                        " / " + formatNumber(item.count, settings)
+                                },
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                    CounterStyle.NUMBER -> {
+                        if (done) {
+                            Icon(
+                                Icons.Filled.Check,
+                                contentDescription = stringResource(R.string.completed),
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(36.dp)
+                            )
+                        } else {
+                            Text(
+                                text = formatNumber(shownNumber, settings),
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                }
+                if (settings.counterStyle != CounterStyle.LINEAR) {
                     Spacer(Modifier.weight(1f))
-                    if (settings.counterStyle != CounterStyle.LINEAR) {
-                        Text(
-                            text = if (done) stringResource(R.string.completed)
-                            else stringResource(R.string.tap_to_count),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(Modifier.weight(1f))
-                    }
-                    IconButton(onClick = onReset) {
-                        Icon(
-                            Icons.Filled.Refresh,
-                            contentDescription = stringResource(R.string.reset_counter)
-                        )
-                    }
                 } else {
-                    Spacer(Modifier.weight(1f))
+                    Spacer(Modifier.size(12.dp))
                 }
-                IconButton(onClick = onCopy) {
+                IconButton(onClick = onReset) {
                     Icon(
-                        Icons.Filled.ContentCopy,
-                        contentDescription = stringResource(R.string.copy)
+                        Icons.Filled.Refresh,
+                        contentDescription = stringResource(R.string.reset_counter)
                     )
                 }
-                IconButton(onClick = onShare) {
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
+            IconButton(onClick = onCopy) {
+                Icon(
+                    Icons.Filled.ContentCopy,
+                    contentDescription = stringResource(R.string.copy)
+                )
+            }
+            IconButton(onClick = onShare) {
+                Icon(
+                    Icons.Filled.Share,
+                    contentDescription = stringResource(R.string.share)
+                )
+            }
+        }
+
+        if (settings.showNavigationButtons) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                OutlinedButton(
+                    onClick = onPreviousPage,
+                    enabled = !isFirstPage
+                ) {
                     Icon(
-                        Icons.Filled.Share,
-                        contentDescription = stringResource(R.string.share)
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = null
+                    )
+                    Spacer(Modifier.size(6.dp))
+                    Text(stringResource(R.string.previous_category))
+                }
+                OutlinedButton(
+                    onClick = onNextPage,
+                    enabled = !isLastPage
+                ) {
+                    Text(stringResource(R.string.next_category))
+                    Spacer(Modifier.size(6.dp))
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null
                     )
                 }
+            }
+        }
+
+        if (settings.showCounter) {
+            Button(
+                onClick = onCountTap,
+                enabled = !done,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            ) {
+                Icon(
+                    imageVector = if (done) Icons.Filled.Check else Icons.Filled.TouchApp,
+                    contentDescription = null,
+                    modifier = Modifier.size(26.dp)
+                )
+                Spacer(Modifier.size(10.dp))
+                Text(
+                    text = if (done) {
+                        stringResource(R.string.completed)
+                    } else {
+                        stringResource(R.string.tap_to_count) +
+                            "  •  " + formatNumber(shownNumber, settings)
+                    },
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
