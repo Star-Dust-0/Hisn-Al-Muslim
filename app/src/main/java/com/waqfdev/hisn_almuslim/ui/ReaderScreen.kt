@@ -257,9 +257,9 @@ private fun AzkarItemCard(
             .clickable(onClick = onTap),
         colors = CardDefaults.cardColors(
             containerColor = if (done) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                MaterialTheme.colorScheme.primaryContainer
             } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                MaterialTheme.colorScheme.surfaceVariant
             }
         ),
         shape = MaterialTheme.shapes.extraLarge
