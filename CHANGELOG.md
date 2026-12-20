@@ -14,6 +14,8 @@
 
 ## 3.0.0 — إعادة بناء كاملة
 
+- Large screen titles (Azkar, Favorites, Tasbeeh, Settings) now sit 24dp below the status bar instead of 16dp: the One UI page-title spacing taken from the oneui-kit reference layout (its page starts 72dp below the top of the window, which is 24dp of air under a 48dp status bar).
+
 - اسم الحزمة أصبح `com.hisn.almuslim` (بدل `com.waqfdev.hisn_almuslim`) في الـnamespace و`applicationId`
   والمانيفست وكل شيفرة Kotlin — التطبيق يُثبَّت الآن كتطبيق مستقل، لا تحديثًا للتطبيق القديم.
 - يُبنى ويُوقَّع بمفتاح Morphe داخل GitHub Actions، وسير عمل `signed-release.yml` يتحقق من بصمة شهادة

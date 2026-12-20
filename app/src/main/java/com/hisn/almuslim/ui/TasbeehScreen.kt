@@ -84,7 +84,8 @@ fun TasbeehScreen(settings: UserSettings, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp)
+            .padding(top = OneUiPageTitleTop, bottom = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(

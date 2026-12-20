@@ -12,7 +12,7 @@ android {
         applicationId = "com.hisn.almuslim"
         minSdk = 26
         targetSdk = 35
-        versionCode = 18
+        versionCode = 19
         versionName = "3.0.0"
     }
 
